@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tuhin Mandal — AI &amp; ML Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Tuhin Mandal — Computer Science (AI & ML) student at SRMIST building AI-powered apps, web products and embedded prototypes.">
+  <meta name="theme-color" content="#050506">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+  <!-- ============ INTRO LOADER ============ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-glow"></div>
+    <div class="loader-dot"></div>
+    <div class="loader-name" id="loaderName"></div>
+    <div class="hero-block loader-portfolio">
+      <div class="clip"><span class="hero-title">PORTFOLIO</span></div>
+    </div>
+    <button class="loader-skip" id="loaderSkip" type="button">Skip intro</button>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#home">TUHIN MANDAL</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-spy="home">Home</a>
+      <a href="#about" data-spy="about">About</a>
+      <a href="#service" data-spy="service">Service</a>
+      <a href="#project" data-spy="project">Project</a>
+      <a href="#experience" data-spy="experience">Experience</a>
+      <a href="#contact" data-spy="contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HOME / HERO ============ -->
+    <section class="hero" id="home" data-section="home">
+      <canvas id="portrait" aria-label="Particle portrait of Tuhin Mandal" role="img"></canvas>
+      <div class="hero-vignette"></div>
+      <div class="hero-block">
+        <h1 class="hero-title">PORTFOLIO</h1>
+        <div class="hero-meta">
+          <p class="hero-role">AI &amp; Full-Stack <em>Developer</em></p>
+          <a class="pill pill-ghost" href="#contact"><span class="x">×</span> Contact</a>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" data-section="about">
+      <div class="about-grid">
+        <div class="about-head reveal">
+          <p class="label">About me</p>
+          <h2 class="big chrome">Intro</h2>
+        </div>
+        <div class="glass about-card reveal">
+          <p>I don’t just want to learn technology — <strong>I want to build things that make a difference.</strong> I’m <strong>Tuhin Mandal</strong>, a Computer Science Engineering student specializing in <strong>AI &amp; ML at SRMIST</strong>, driven by curiosity for artificial intelligence, software development, and entrepreneurship.</p>
+          <p>From turning ideas into working applications to exploring innovative solutions for real-world problems, I’m constantly building, experimenting, and pushing beyond the ordinary.</p>
+          <div class="facts">
+            <span>B.Tech · CSE (AI &amp; ML)</span>
+            <span>SRM Institute of Science &amp; Technology</span>
+            <span>National-level Gold · Skating</span>
+          </div>
+        </div>
+      </div>
+      <div class="stack reveal">
+        <p class="label">The stack</p>
+        <div class="marquee" id="marqueeA"></div>
+        <div class="marquee reverse" id="marqueeB"></div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section service" id="service" data-section="service">
+      <h2 class="big chrome right reveal">WHAT I<br>CAN DO</h2>
+      <ul class="acc" id="acc">
+        <li class="acc-item open">
+          <button class="acc-row" type="button" aria-expanded="true"><span class="n">01</span><span class="t">AI-Powered Application Development</span><span class="ar">↗</span></button>
+          <div class="acc-panel"><div class="acc-inner">
+            <ul><li>Build intelligent applications using AI models and APIs.</li><li>Integrate OpenAI, Gemini, and Hugging Face into real-world products.</li></ul>
+            <div><p>I design apps where AI is a real feature, not a gimmick — from idea and prompt design to a working, shippable product.</p><a class="pill pill-dark" href="#project">View projects ↗</a></div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false"><span class="n">02</span><span class="t">Frontend Web Development</span><span class="ar">↗</span></button>
+          <div class="acc-panel"><div class="acc-inner">
+            <ul><li>Develop responsive, modern websites using React and TypeScript.</li><li>Create clean, interactive user interfaces with Tailwind CSS.</li></ul>
+            <div><p>Fast, accessible interfaces that look sharp on every screen and feel good to use.</p><a class="pill pill-dark" href="#project">View projects ↗</a></div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false"><span class="n">03</span><span class="t">Custom Software Development</span><span class="ar">↗</span></button>
+          <div class="acc-panel"><div class="acc-inner">
+            <ul><li>Turn ideas and requirements into functional software solutions.</li><li>Develop applications focused on usability, performance, and problem-solving.</li></ul>
+            <div><p>Tell me the problem — I’ll scope it, build it and iterate until it actually solves it.</p><a class="pill pill-dark" href="#contact">Start a project ↗</a></div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false"><span class="n">04</span><span class="t">AI API Integration</span><span class="ar">↗</span></button>
+          <div class="acc-panel"><div class="acc-inner">
+            <ul><li>Integrate AI capabilities into existing websites and applications.</li><li>Build features such as intelligent chatbots, content generation, and AI-assisted workflows.</li></ul>
+            <div><p>Already have a product? I’ll plug AI into it cleanly, without rewriting what already works.</p><a class="pill pill-dark" href="#contact">Start a project ↗</a></div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false"><span class="n">05</span><span class="t">Health-Tech Application Development</span><span class="ar">↗</span></button>
+          <div class="acc-panel"><div class="acc-inner">
+            <ul><li>Explore and develop digital health solutions and patient-focused applications.</li><li>Build features for health tracking, data visualization, and personalized insights.</li></ul>
+            <div><p>Technology that helps people understand and look after their health — with clear data and thoughtful design.</p><a class="pill pill-dark" href="#contact">Start a project ↗</a></div>
+          </div></div>
+        </li>
+        <li class="acc-item">
+          <button class="acc-row" type="button" aria-expanded="false"><span class="n">06</span><span class="t">IoT &amp; Embedded Systems Prototyping</span><span class="ar">↗</span></button>
+          <div class="acc-panel"><div class="acc-inner">
+            <ul><li>Develop basic hardware prototypes using ESP32 and microcontrollers.</li><li>Implement sensor-based projects, LED automation, and hardware-software integration.</li></ul>
+            <div><p>From breadboard to working prototype — hardware and software talking to each other.</p><a class="pill pill-dark" href="#project">View projects ↗</a></div>
+          </div></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="project" data-section="project">
+      <div class="proj-head">
+        <h2 class="sel reveal">SELECTED <em>work</em></h2>
+        <div class="proj-head-r reveal">
+          <p>Current portfolio · 3 projects. Built with curiosity, shipped with care — every one lives on GitHub.</p>
+          <a class="pill pill-light" href="https://github.com/Tuhinmandal1" target="_blank" rel="noopener">All on GitHub ↗</a>
+        </div>
+      </div>
+
+      <!-- Project 1 -->
+      <article class="project reveal">
+        <div class="media">
+          <div class="laptop"><div class="lid"><div class="screen">
+            <div class="mock m-ewaste">
+              <div class="mk-bar"><i></i><i></i><i></i><b>SMART E-WASTE · LIVE</b></div>
+              <div class="mk-body">
+                <div class="mk-bins">
+                  <span style="--c:#4ade80">PLASTIC<em>42</em></span>
+                  <span style="--c:#60a5fa">METAL<em>27</em></span>
+                  <span style="--c:#fbbf24">BATTERY<em>9</em></span>
+                  <span style="--c:#f472b6">BOARDS<em>18</em></span>
+                </div>
+                <div class="mk-chart"><u style="height:35%"></u><u style="height:60%"></u><u style="height:45%"></u><u style="height:78%"></u><u style="height:55%"></u><u style="height:90%"></u><u style="height:66%"></u><u style="height:48%"></u><u style="height:72%"></u><u style="height:84%"></u></div>
+              </div>
+            </div>
+          </div></div><div class="base"></div></div>
+        </div>
+        <div class="proj-text">
+          <span class="num">01</span>
+          <h3>SMART <em>e-waste</em><br>SORTING SYSTEM</h3>
+          <p>A smart system that identifies and sorts electronic waste into the right categories — pairing hardware prototyping with software logic to make recycling simpler and more reliable.</p>
+          <p class="tags">IoT · Sustainability · Embedded</p>
+          <div class="btns"><a class="pill pill-light" href="https://github.com/Tuhinmandal1/smart-e-waste" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project flip reveal">
+        <div class="media">
+          <div class="laptop"><div class="lid"><div class="screen">
+            <div class="mock m-navora">
+              <div class="mk-nav"><b>NAVORA</b><span></span><span></span><span></span><i>Contact</i></div>
+              <div class="mk-hero"><small>GLOBAL SOLUTIONS</small><h4>Business, connected<br>across borders.</h4><div class="mk-cta"><i>Get started</i><i class="o">Services</i></div></div>
+              <div class="mk-cards"><span></span><span></span><span></span></div>
+            </div>
+          </div></div><div class="base"></div></div>
+        </div>
+        <div class="proj-text">
+          <span class="num">02</span>
+          <h3>NAVORA <em>global</em><br>SOLUTIONS</h3>
+          <p>A business website for Navora Global Solutions — a clean, responsive, modern web presence built to present services clearly and make it easy for clients to get in touch.</p>
+          <p class="tags">Web · Responsive · Business site</p>
+          <div class="btns"><a class="pill pill-light" href="https://github.com/Tuhinmandal1/navoraglobalsolutions" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project reveal">
+        <div class="media">
+          <div class="laptop"><div class="lid"><div class="screen">
+            <div class="mock m-airx">
+              <div class="mk-nav"><b>AIR&nbsp;X</b><span></span><span></span><i>Sign in</i></div>
+              <div class="mk-search">
+                <div><small>FROM</small><b>DEL</b></div><em>✈</em><div><small>TO</small><b>LHR</b></div><div><small>DATE</small><b>24 Dec</b></div><i>Search</i>
+              </div>
+              <div class="mk-tickets">
+                <div><b>06:40</b><span></span><b>11:20</b><em>$420</em></div>
+                <div><b>13:15</b><span></span><b>18:05</b><em>$388</em></div>
+                <div><b>21:30</b><span></span><b>02:10</b><em>$365</em></div>
+              </div>
+            </div>
+          </div></div><div class="base"></div></div>
+        </div>
+        <div class="proj-text">
+          <span class="num">03</span>
+          <h3>AIR X <em>flight</em><br>BOOKING SYSTEM</h3>
+          <p>AIR X is a flight booking system — search flights, compare options and book seats through a clean, easy-to-use interface.</p>
+          <p class="tags">Web · Booking flow · Full-stack</p>
+          <div class="btns"><a class="pill pill-light" href="https://github.com/Tuhinmandal1/AIR-X" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ EXPERIENCE (horizontal shelf) ============ -->
+    <section class="shelf" id="experience" data-section="experience">
+      <div class="shelf-sticky">
+        <div class="shelf-intro">
+          <h2>Experience<br>&amp; <em>achievements.</em></h2>
+          <p>Where I study, what I’ve won, and what I’ve built so far.</p>
+          <a class="pill pill-light" href="https://github.com/Tuhinmandal1" target="_blank" rel="noopener">See my code ↗</a>
+          <p class="shelf-hint">SCROLL TO SLIDE <span class="shelf-bar"><i></i></span></p>
+        </div>
+        <div class="shelf-view">
+          <div class="shelf-track" id="shelfTrack">
+
+            <article class="card">
+              <span class="card-n">01 / EDUCATION</span>
+              <h3>SRM Institute of Science and Technology</h3>
+              <p class="sub">B.Tech — Computer Science Engineering</p>
+              <p class="spec">Specialization: Artificial Intelligence &amp; Machine Learning</p>
+              <ul class="plain"><li>Data structures &amp; algorithms</li><li>Machine learning &amp; generative AI</li><li>Software engineering</li></ul>
+            </article>
+
+            <article class="card">
+              <span class="card-n">02 / ACHIEVEMENTS</span>
+              <h3>Open National-Level <em>Gold Medal</em></h3>
+              <p class="sub">Skating</p>
+              <ul class="plain"><li>Open National-Level Gold Medal in Skating.</li><li>Academic and technical project development.</li></ul>
+              <div class="medal" aria-hidden="true">🥇</div>
+            </article>
+
+            <article class="card">
+              <span class="card-n">03 / PRACTICAL EXPERIENCE</span>
+              <h3>Hands-on <em>building</em></h3>
+              <ul class="plain lg"><li>AI-powered application development.</li><li>Healthcare technology projects.</li><li>Hardware and embedded systems prototyping.</li></ul>
+            </article>
+
+            <article class="card card-certs">
+              <span class="card-n">04 / CERTIFICATIONS</span>
+              <h3>Verified <em>credentials</em></h3>
+              <ul class="certs" id="certList"></ul>
+            </article>
+
+            <article class="card card-end">
+              <span class="card-n">05 / NEXT</span>
+              <h3>Have an idea?<br><em>Let’s build it.</em></h3>
+              <a class="pill pill-light" href="#contact">Get in touch ↗</a>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAYGROUND (brick-breaker) ============ -->
+    <section class="play" id="playground" data-section="experience">
+      <p class="play-cap"><span>Break it if you can. It still ships.</span></p>
+      <div class="play-wrap" id="playWrap">
+        <canvas id="game"></canvas>
+        <button class="pill pill-ghost play-btn" id="playBtn" type="button">PLAY</button>
+        <p class="play-msg" id="playMsg"></p>
+      </div>
+      <p class="play-help">Move your mouse / finger to steer the paddle · Space to launch</p>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" data-section="contact">
+      <div class="marble" aria-hidden="true">
+        <svg width="100%" height="100%" preserveAspectRatio="none">
+          <filter id="mb" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="turbulence" baseFrequency="0.0035 0.007" numOctaves="4" seed="11"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 0.92  0 0 0 0 0.92  0 0 0 0 0.95  1.6 0 0 0 -0.2"/>
+          </filter>
+          <rect width="100%" height="100%" filter="url(#mb)"/>
+        </svg>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-l reveal">
+          <p class="avail"><i></i> AVAILABLE FOR WORK</p>
+          <h2 class="chrome">Get in touch</h2>
+          <p class="lead">Open for projects, internships and collaborations — AI apps and web products in particular. Write your message below and send it by email or WhatsApp.</p>
+
+          <form class="cform" id="cform" onsubmit="return false">
+            <label><span>Your name</span><input id="cName" type="text" placeholder="e.g. Ananya" autocomplete="name"></label>
+            <label><span>Message</span><textarea id="cMsg" rows="3" placeholder="Tell me about your idea…"></textarea></label>
+            <div class="cbtns">
+              <a class="pill pill-light" id="btnWa" href="#" target="_blank" rel="noopener">Message on WhatsApp <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.200-3.500-8.500ZM12 21.900c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-3.700 1 1-3.600-.2-.4A9.900 9.900 0 0 1 2.100 12C2.100 6.500 6.500 2.100 12 2.100c2.600 0 5.100 1 7 2.900a9.800 9.800 0 0 1 2.900 7c0 5.500-4.400 9.900-9.900 9.900Zm5.400-7.400c-.3-.1-1.800-.9-2-1s-.5-.1-.7.100l-.9 1.100c-.2.200-.3.200-.6.100a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500 1.900.8 2.600.9 3.500.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.3Z"/></svg></a>
+              <a class="pill pill-ghost" id="btnMail" href="#">Send an email <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+            </div>
+          </form>
+        </div>
+
+        <aside class="glass contact-card reveal">
+          <dl>
+            <dt>Email</dt><dd><a id="cEmail" href="#"></a></dd>
+            <dt>Phone / WhatsApp</dt><dd><a id="cPhone" href="#"></a></dd>
+            <dt>Based in</dt><dd id="cLoc"></dd>
+          </dl>
+          <div class="elsewhere">
+            <dt>Elsewhere</dt>
+            <div class="socials" id="socials"></div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <p>© <span id="year">2026</span> Tuhin Mandal. All rights reserved.</p>
+        <nav><a href="#home">Home</a><a href="#about">About</a><a href="#service">Services</a><a href="#project">Projects</a></nav>
+      </footer>
+    </section>
+  </main>
+
+  <a class="handle" href="https://www.instagram.com/tuhin__mandal__/" target="_blank" rel="noopener">@tuhin__mandal__</a>
+
+  <script src="js/portrait-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
