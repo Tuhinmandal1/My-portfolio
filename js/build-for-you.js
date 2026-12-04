@@ -345,3 +345,50 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     rafId = requestAnimationFrame(frame);
   }
 })();
+
+/* =========================================================
+   3. SECTION REVEAL & 3D PREVIEW HOVER TILT
+   ========================================================= */
+(() => {
+  const els = $$(".bfy-anim");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    els.forEach(el => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  }
+
+  if (reduceMotion) return;
+
+  $$(".bfy-media").forEach(wrap => {
+    const frame = $(".bfy-frame", wrap);
+    if (!frame) return;
+
+    wrap.addEventListener("pointerenter", e => {
+      if (e.pointerType === "touch") return;
+      frame.style.transition = "transform .12s ease-out, border-color .45s ease, box-shadow .55s ease";
+    });
+
+    wrap.addEventListener("pointermove", e => {
+      if (e.pointerType === "touch") return;
+      const r = wrap.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      const rx = (-ny * 7).toFixed(2);
+      const ry = (nx * 9).toFixed(2);
+      frame.style.transform = `translateY(-10px) scale(1.015) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+
+    wrap.addEventListener("pointerleave", () => {
+      frame.style.transition = "";
+      frame.style.transform = "";
+    });
+  });
+})();
