@@ -364,6 +364,73 @@ body.ready .scroll-hint { opacity: .8; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee, .marble, .scroll-hint span { animation: none; }
+  .marquee, .marble, .scroll-hint span, .build-aurora, .build-grid-bg { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* =========================================================
+   BUILD FOR YOU PAGE
+   ========================================================= */
+.build-page {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--fg);
+  position: relative;
+}
+.build-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
+.build-aurora {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(214, 205, 185, .085), transparent 44%),
+    radial-gradient(circle at 78% 72%, rgba(170, 176, 189, .08), transparent 48%),
+    radial-gradient(circle at 55% 45%, rgba(255, 255, 255, .035), transparent 55%);
+  filter: blur(28px);
+  animation: buildAurora 22s ease-in-out infinite alternate;
+}
+@keyframes buildAurora {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  50% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+  100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
+}
+.build-grid-bg {
+  position: absolute;
+  inset: -40px;
+  opacity: .22;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 20%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 20%, transparent 82%);
+  animation: buildGridDrift 36s linear infinite;
+}
+@keyframes buildGridDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(64px, 64px, 0); }
+}
+#buildCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.build-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(5, 5, 6, .88) 100%);
+}
+.build-main {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + clamp(32px, 6vh, 72px)) var(--pad) clamp(48px, 8vh, 96px);
 }
