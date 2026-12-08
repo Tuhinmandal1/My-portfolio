@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d6cdb9" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#5d6270" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="chromeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#d6d8df"/>
+      <stop offset="100%" stop-color="#8b919f"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="2"/>
+
+  <!-- Geometric TM monogram -->
+  <path d="M12 22h17v5.2h-5.8V44h-5.4V27.2H12V22Z" fill="url(#chromeGrad)"/>
+  <path d="M32 44V22h5.4l4.8 11.4L47 22h5.4v22h-5V31.5l-3.9 8.9h-2.6L37 31.5V44h-5Z" fill="url(#chromeGrad)"/>
+
+  <!-- Champagne accent dot -->
+  <circle cx="51" cy="13" r="3.2" fill="#d6cdb9"/>
+</svg>
