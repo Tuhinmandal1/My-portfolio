@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tuhin Mandal — AI &amp; ML Developer Portfolio</title>
-  <meta name="description" content="Portfolio of Tuhin Mandal — Computer Science (AI & ML) student at SRMIST building AI-powered apps, web products and embedded prototypes.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tuhin Mandal — Portfolio &amp; Web, App, AI Studio</title>
+  <meta name="description" content="Portfolio &amp; independent studio of Tuhin Mandal — AI &amp; ML Engineer at SRMIST building websites, focused apps, AI chatbot prototypes, and live digital products.">
   <meta name="theme-color" content="#050506">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="shortcut icon" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="is-loading">
@@ -28,15 +28,20 @@
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
-    <a class="nav-brand" href="#home">TUHIN MANDAL</a>
+    <a class="nav-brand" href="#home">
+      <span class="nav-dot" aria-hidden="true"></span>
+      <span>TUHIN MANDAL</span>
+    </a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav-links" id="navLinks">
       <a href="#home" data-spy="home">Home</a>
       <a href="#about" data-spy="about">About</a>
-      <a href="#service" data-spy="service">Service</a>
-      <a href="#project" data-spy="project">Project</a>
-      <a href="#experience" data-spy="experience">Experience</a>
+      <a href="#service" data-spy="service">Services</a>
+      <a href="#skills" data-spy="skills">Skills</a>
+      <a href="#project" data-spy="project">Work</a>
       <a href="#build-for-you" data-spy="build-for-you">Build for you</a>
+      <a href="#experience" data-spy="experience">Experience</a>
+      <a href="#how-i-work" data-spy="how-i-work">Process</a>
       <a href="#contact" data-spy="contact">Contact</a>
     </nav>
   </header>
@@ -49,38 +54,96 @@
       <div class="hero-block">
         <h1 class="hero-title">PORTFOLIO</h1>
         <div class="hero-meta">
-          <p class="hero-role">AI &amp; Full-Stack <em>Developer</em></p>
-          <a class="pill pill-ghost" href="#contact"><span class="x">×</span> Contact</a>
+          <p class="hero-role">AI &amp; Full-Stack <em>Developer · Independent Studio</em></p>
+          <div class="hero-actions">
+            <a class="pill pill-ghost ripple-target" href="#build-for-you">Live Apps ↗</a>
+            <a class="pill pill-ghost ripple-target" href="#contact"><span class="x">×</span> Contact</a>
+          </div>
         </div>
         <div class="hero-service">
           <p class="hero-quote">“Great work doesn’t shout for attention — it solves real problems, feels effortless, and earns your customers’ trust.”</p>
-          <a class="pill pill-service" href="https://developer-sigma-sooty.vercel.app/index.html" target="_blank" rel="noopener">
+          <a class="pill pill-service ripple-target" href="#service">
             <span class="svc-dot" aria-hidden="true"></span>
-            Visit Service App
-            <span class="svc-ar" aria-hidden="true">↗</span>
+            Explore Studio &amp; Rates
+            <span class="svc-ar" aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
       <div class="scroll-hint" aria-hidden="true"><span></span></div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
+    <!-- ============ STUDIO MARQUEE RIBBON ============ -->
+    <div class="studio-marquee-band" aria-hidden="true">
+      <div class="studio-marquee-track" id="studioMarqueeTrack">
+        <span>Landing Pages <em class="tag-cobalt">from ₹2,999</em></span><i></i>
+        <span>Business Websites <em class="tag-terracotta">from ₹4,999</em></span><i></i>
+        <span>Website Maintenance <em class="tag-verdigris">from ₹999/mo</em></span><i></i>
+        <span>AI Chatbot Prototypes <em class="tag-verdigris">from ₹3,999</em></span><i></i>
+        <span>Small App Development <em class="tag-terracotta">from ₹4,999</em></span><i></i>
+        <span>PPT Design <em class="tag-gold">from ₹799</em></span><i></i>
+        <span>10 Social Media Designs <em class="tag-gold">from ₹999</em></span><i></i>
+        <span>Technical Documentation <em class="tag-cobalt">from ₹999</em></span><i></i>
+        <span>Flexible &amp; Negotiable Scope</span><i></i>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT & METRICS ============ -->
     <section class="section about" id="about" data-section="about">
       <div class="about-grid">
-        <div class="about-head reveal">
-          <p class="label">About me</p>
-          <h2 class="big chrome">Intro</h2>
-        </div>
-        <div class="glass about-card reveal">
-          <p>I don’t just want to learn technology — <strong>I want to build things that make a difference.</strong> I’m <strong>Tuhin Mandal</strong>, a Computer Science Engineering student specializing in <strong>AI &amp; ML at SRMIST</strong>, driven by curiosity for artificial intelligence, software development, and entrepreneurship.</p>
-          <p>From turning ideas into working applications to exploring innovative solutions for real-world problems, I’m constantly building, experimenting, and pushing beyond the ordinary.</p>
-          <div class="facts">
-            <span>B.Tech · CSE (AI &amp; ML)</span>
-            <span>SRM Institute of Science &amp; Technology</span>
-            <span>National-level Gold · Skating</span>
+        <div class="about-col-l">
+          <div class="about-head reveal">
+            <p class="label">About me · Independent Studio</p>
+            <h2 class="big chrome">Intro</h2>
+          </div>
+          <div class="glass about-card reveal">
+            <p>I don’t just want to learn technology — <strong>I want to build things that make a difference.</strong> I’m <strong>Tuhin Mandal</strong>, a Computer Science Engineering student specializing in <strong>AI &amp; ML at SRMIST</strong>, helping small businesses, startups, and individuals build fast websites, focused apps, AI prototypes, and sharp visual assets.</p>
+            <p>From turning rough ideas into working applications to designing customer-ready products, I build directly with you — zero agency middlemen, clear pricing, and full ownership.</p>
+            <div class="facts">
+              <span>B.Tech · CSE (AI &amp; ML)</span>
+              <span>SRM Institute of Science &amp; Technology</span>
+              <span>National-level Gold · Skating</span>
+            </div>
+          </div>
+
+          <div class="studio-metrics reveal" id="metrics">
+            <div class="s-metric">
+              <strong data-count="8" data-suffix="+">8+</strong>
+              <span>Specialized services</span>
+            </div>
+            <div class="s-metric">
+              <strong data-count="799" data-prefix="₹">₹799</strong>
+              <span>Micro-projects start</span>
+            </div>
+            <div class="s-metric">
+              <strong data-count="100" data-suffix="%">100%</strong>
+              <span>Tailored to workflow</span>
+            </div>
+            <div class="s-metric">
+              <strong data-count="24" data-suffix="h">24h</strong>
+              <span>Direct response time</span>
+            </div>
           </div>
         </div>
+
+        <div class="about-col-r reveal">
+          <p class="label">Who I work with</p>
+          <dl class="who-list">
+            <div class="glass who-card">
+              <dt><span>01</span>Small businesses</dt>
+              <dd>Shops, clinics, studios and local brands that need customers to find them, trust them, and reach out effortlessly.</dd>
+            </div>
+            <div class="glass who-card">
+              <dt><span>02</span>Startups &amp; founders</dt>
+              <dd>Clean first versions, AI chatbot prototypes, pitch decks and technical docs ready to test with real users and investors.</dd>
+            </div>
+            <div class="glass who-card">
+              <dt><span>03</span>Creators &amp; professionals</dt>
+              <dd>Portfolios, personal landing pages and cohesive social media packs that turn attention into direct inquiries.</dd>
+            </div>
+          </dl>
+        </div>
       </div>
+
       <div class="stack reveal">
         <p class="label">The stack</p>
         <div class="marquee" id="marqueeA"></div>
@@ -88,53 +151,145 @@
       </div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
-    <section class="section service" id="service" data-section="service">
-      <h2 class="big chrome right reveal">WHAT I<br>CAN DO</h2>
-      <ul class="acc" id="acc">
-        <li class="acc-item open">
-          <button class="acc-row" type="button" aria-expanded="true"><span class="n">01</span><span class="t">AI-Powered Application Development</span><span class="ar">↗</span></button>
-          <div class="acc-panel"><div class="acc-inner">
-            <ul><li>Build intelligent applications using AI models and APIs.</li><li>Integrate OpenAI, Gemini, and Hugging Face into real-world products.</li></ul>
-            <div><p>I design apps where AI is a real feature, not a gimmick — from idea and prompt design to a working, shippable product.</p><a class="pill pill-dark" href="#project">View projects ↗</a></div>
-          </div></div>
-        </li>
-        <li class="acc-item">
-          <button class="acc-row" type="button" aria-expanded="false"><span class="n">02</span><span class="t">Frontend Web Development</span><span class="ar">↗</span></button>
-          <div class="acc-panel"><div class="acc-inner">
-            <ul><li>Develop responsive, modern websites using React and TypeScript.</li><li>Create clean, interactive user interfaces with Tailwind CSS.</li></ul>
-            <div><p>Fast, accessible interfaces that look sharp on every screen and feel good to use.</p><a class="pill pill-dark" href="#project">View projects ↗</a></div>
-          </div></div>
-        </li>
-        <li class="acc-item">
-          <button class="acc-row" type="button" aria-expanded="false"><span class="n">03</span><span class="t">Custom Software Development</span><span class="ar">↗</span></button>
-          <div class="acc-panel"><div class="acc-inner">
-            <ul><li>Turn ideas and requirements into functional software solutions.</li><li>Develop applications focused on usability, performance, and problem-solving.</li></ul>
-            <div><p>Tell me the problem — I’ll scope it, build it and iterate until it actually solves it.</p><a class="pill pill-dark" href="#contact">Start a project ↗</a></div>
-          </div></div>
-        </li>
-        <li class="acc-item">
-          <button class="acc-row" type="button" aria-expanded="false"><span class="n">04</span><span class="t">AI API Integration</span><span class="ar">↗</span></button>
-          <div class="acc-panel"><div class="acc-inner">
-            <ul><li>Integrate AI capabilities into existing websites and applications.</li><li>Build features such as intelligent chatbots, content generation, and AI-assisted workflows.</li></ul>
-            <div><p>Already have a product? I’ll plug AI into it cleanly, without rewriting what already works.</p><a class="pill pill-dark" href="#contact">Start a project ↗</a></div>
-          </div></div>
-        </li>
-        <li class="acc-item">
-          <button class="acc-row" type="button" aria-expanded="false"><span class="n">05</span><span class="t">Health-Tech Application Development</span><span class="ar">↗</span></button>
-          <div class="acc-panel"><div class="acc-inner">
-            <ul><li>Explore and develop digital health solutions and patient-focused applications.</li><li>Build features for health tracking, data visualization, and personalized insights.</li></ul>
-            <div><p>Technology that helps people understand and look after their health — with clear data and thoughtful design.</p><a class="pill pill-dark" href="#contact">Start a project ↗</a></div>
-          </div></div>
-        </li>
-        <li class="acc-item">
-          <button class="acc-row" type="button" aria-expanded="false"><span class="n">06</span><span class="t">IoT &amp; Embedded Systems Prototyping</span><span class="ar">↗</span></button>
-          <div class="acc-panel"><div class="acc-inner">
-            <ul><li>Develop basic hardware prototypes using ESP32 and microcontrollers.</li><li>Implement sensor-based projects, LED automation, and hardware-software integration.</li></ul>
-            <div><p>From breadboard to working prototype — hardware and software talking to each other.</p><a class="pill pill-dark" href="#project">View projects ↗</a></div>
-          </div></div>
-        </li>
-      </ul>
+    <!-- ============ INTERACTIVE PENDULUM SERVICES & FILTERABLE PRICING ============ -->
+    <section class="section service-hub" id="service" data-section="service">
+      <div class="service-hub-head reveal">
+        <div>
+          <p class="label">Studio Services &amp; Disciplines</p>
+          <h2 class="big chrome">WHAT I<br>CAN DO</h2>
+        </div>
+        <p class="service-hub-lead">Pick a discipline to swing the studio showcase, or filter transparent starting rates below — every scope stays open and negotiable.</p>
+      </div>
+
+      <!-- Interactive 4-Discipline Pendulum Stage (from tuhin-mandal-website) -->
+      <div class="pendulum-stage reveal" id="pendulumStage" aria-label="Interactive service disciplines"></div>
+
+      <!-- Filterable Pricing Grid -->
+      <div class="pricing-wrap" id="pricing">
+        <div class="pricing-head reveal">
+          <div>
+            <p class="label">Clear &amp; Honest Rates</p>
+            <h3 class="sel">SERVICES <em>&amp; pricing</em></h3>
+          </div>
+          <div class="pricing-meta">
+            <p>Starting prices give you a clear baseline — final quotes adjust fairly to your exact features and timeline.</p>
+            <span class="nego-pill"><span class="pulse-dot" aria-hidden="true"></span>All prices negotiable on scope</span>
+          </div>
+        </div>
+
+        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filter services by category">
+          <div class="filter-ink" id="filterInk" aria-hidden="true"></div>
+          <button type="button" class="filter-btn is-active" data-cat="all" role="tab" aria-selected="true">All Services <small>8</small></button>
+          <button type="button" class="filter-btn" data-cat="web" role="tab" aria-selected="false">Websites <small>3</small></button>
+          <button type="button" class="filter-btn" data-cat="ai" role="tab" aria-selected="false">Apps &amp; AI <small>2</small></button>
+          <button type="button" class="filter-btn" data-cat="design" role="tab" aria-selected="false">Design &amp; Docs <small>3</small></button>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid"></div>
+
+        <div class="glass nego-banner reveal">
+          <div class="nego-copy">
+            <strong>Need a custom bundle or tighter budget?</strong>
+            <p>Combine a landing page with social creatives, or start lean with an AI prototype. Every starting rate can be tailored to fit your timeline.</p>
+          </div>
+          <div class="nego-actions">
+            <a class="pill pill-light ripple-target" href="#contact" data-pick-service="Custom bundle / Negotiable quote">Request custom quote ↗</a>
+            <button type="button" class="pill pill-ghost wa-trigger ripple-target" data-wa-msg="Hi Tuhin, I saw your starting prices and would like to discuss a custom/negotiable quote for my project.">Discuss on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTERACTIVE SKILLS & TOOL SPOTLIGHT ============ -->
+    <section class="section skills-hub" id="skills" data-section="skills">
+      <div class="pricing-head reveal">
+        <div>
+          <p class="label">Skills &amp; Tools</p>
+          <h2 class="sel">TOOLS CHOSEN <em>for reliability</em></h2>
+        </div>
+        <div class="pricing-meta">
+          <p>Tap any tool pill below to see how it directly improves speed, clarity, or cost for your build.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar reveal" id="skillsFilterBar" role="tablist" aria-label="Filter skills by area">
+        <div class="filter-ink" id="skillsFilterInk" aria-hidden="true"></div>
+        <button type="button" class="filter-btn skills-filter-btn is-active" data-scat="all" role="tab" aria-selected="true">All Areas <small>4</small></button>
+        <button type="button" class="filter-btn skills-filter-btn" data-scat="frontend" role="tab" aria-selected="false">Web &amp; UI</button>
+        <button type="button" class="filter-btn skills-filter-btn" data-scat="apps" role="tab" aria-selected="false">Apps &amp; Hosting</button>
+        <button type="button" class="filter-btn skills-filter-btn" data-scat="ai" role="tab" aria-selected="false">AI &amp; Embedded</button>
+        <button type="button" class="filter-btn skills-filter-btn" data-scat="design" role="tab" aria-selected="false">Design &amp; Docs</button>
+      </div>
+
+      <div class="glass tool-spotlight reveal" aria-live="polite">
+        <span class="ts-pill" id="tsPill">HTML5</span>
+        <p class="ts-text" id="tsText">Semantic HTML5 gives your business website clean structure for search engines and accessibility.</p>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <article class="glass skill-card skill-lane reveal" data-scat="frontend">
+          <div class="skill-head">
+            <h3>Websites &amp; Interactive UI</h3>
+            <span>01</span>
+          </div>
+          <p>Clean markup, responsive layouts, and smooth scroll or click interactions that load fast even on mobile connections.</p>
+          <div class="tool-cloud">
+            <button type="button" class="tool-pill is-selected" data-tip="Semantic HTML5 gives your business website clean structure for search engines and accessibility.">HTML5</button>
+            <button type="button" class="tool-pill" data-tip="Modern CSS Grid, Flexbox, and custom properties keep layouts crisp across phones, tablets, and desktops.">CSS3 &amp; Grid</button>
+            <button type="button" class="tool-pill" data-tip="Lightweight vanilla JavaScript powers smooth animations and forms without bloated scripts.">JavaScript (ES6+)</button>
+            <button type="button" class="tool-pill" data-tip="React and TypeScript power dynamic dashboards, multi-step tools, and app-like routing.">React / TypeScript</button>
+            <button type="button" class="tool-pill" data-tip="Tailwind CSS speeds up consistent component styling on larger web app builds.">Tailwind CSS</button>
+            <button type="button" class="tool-pill" data-tip="Purposeful scroll reveals and canvas motion make pages feel alive without hurting speed.">Motion &amp; Canvas</button>
+          </div>
+          <p class="skill-outcome"><strong>Best fit:</strong> Landing pages (₹2,999), Business websites (₹4,999), and ongoing care.</p>
+        </article>
+
+        <article class="glass skill-card skill-lane reveal" data-scat="apps">
+          <div class="skill-head">
+            <h3>Small Apps, Data &amp; Deployment</h3>
+            <span>02</span>
+          </div>
+          <p>Practical tools, booking flows, and lightweight backends deployed reliably without expensive server bills.</p>
+          <div class="tool-cloud">
+            <button type="button" class="tool-pill" data-tip="Node.js handles API integrations, webhooks, and lightweight custom backend endpoints.">Node.js</button>
+            <button type="button" class="tool-pill" data-tip="Appwrite &amp; Supabase provide authentication, Postgres/database storage, and clean dashboards for small apps.">Supabase / Appwrite</button>
+            <button type="button" class="tool-pill" data-tip="REST APIs connect your forms, sheets, WhatsApp routing, and external tools cleanly.">REST APIs</button>
+            <button type="button" class="tool-pill" data-tip="Vercel deploys fast previews on every update so you can review work live from your phone.">Vercel</button>
+            <button type="button" class="tool-pill" data-tip="Git &amp; GitHub keep every change versioned, clean, and easy to hand over to your team.">Git &amp; GitHub</button>
+          </div>
+          <p class="skill-outcome"><strong>Best fit:</strong> Small app development (₹4,999) and reliable website hosting &amp; maintenance.</p>
+        </article>
+
+        <article class="glass skill-card skill-lane reveal" data-scat="ai">
+          <div class="skill-head">
+            <h3>AI Chatbots, ML &amp; Embedded</h3>
+            <span>03</span>
+          </div>
+          <p>Focused AI chatbot prototypes grounded in your real FAQs and documents, plus Python ML &amp; ESP32 hardware prototyping.</p>
+          <div class="tool-cloud">
+            <button type="button" class="tool-pill" data-tip="OpenAI, Gemini &amp; Hugging Face power intelligent assistants, document reading, and workflow automation.">OpenAI / Gemini / HF</button>
+            <button type="button" class="tool-pill" data-tip="Grounding responses in your services, pricing, and FAQs prevents off-script answers.">FAQ / Doc Grounding</button>
+            <button type="button" class="tool-pill" data-tip="Python &amp; Machine Learning support data-driven features, classification, and smart insights.">Python &amp; ML</button>
+            <button type="button" class="tool-pill" data-tip="ESP32 &amp; microcontrollers bring sensor automation and smart hardware prototypes to life.">ESP32 / IoT</button>
+          </div>
+          <p class="skill-outcome"><strong>Best fit:</strong> AI chatbot prototypes (₹3,999), Health-tech &amp; IoT prototypes.</p>
+        </article>
+
+        <article class="glass skill-card skill-lane reveal" data-scat="design">
+          <div class="skill-head">
+            <h3>Design Assets &amp; Technical Writing</h3>
+            <span>04</span>
+          </div>
+          <p>Clear visual communication and crisp documentation so your pitches, social feeds, and manuals look cohesive.</p>
+          <div class="tool-cloud">
+            <button type="button" class="tool-pill" data-tip="Figma helps plan screen flows and layouts visually before any code is written.">Figma UI</button>
+            <button type="button" class="tool-pill" data-tip="Clean PowerPoint and slide decks structured so clients or investors grasp your point in seconds.">Pitch Decks / PPT</button>
+            <button type="button" class="tool-pill" data-tip="Consistent 10-post social packs built around your brand colours, fonts, and offer.">Social Creative Packs</button>
+            <button type="button" class="tool-pill" data-tip="Readable Markdown, API guides, and SOPs that save your team hours of repeated explanations.">Technical Docs</button>
+          </div>
+          <p class="skill-outcome"><strong>Best fit:</strong> PPT design (₹799), 10 social designs (₹999), and Technical documentation (₹999).</p>
+        </article>
+      </div>
     </section>
 
     <!-- ============ PROJECTS ============ -->
@@ -142,8 +297,8 @@
       <div class="proj-head">
         <h2 class="sel reveal">SELECTED <em>work</em></h2>
         <div class="proj-head-r reveal">
-          <p>Current portfolio · 3 projects. Built with curiosity, shipped with care — every one lives on GitHub.</p>
-          <a class="pill pill-light" href="https://github.com/Tuhinmandal1" target="_blank" rel="noopener">All on GitHub ↗</a>
+          <p>Engineering portfolio · 3 featured builds. Built with curiosity, shipped with care — every one lives on GitHub.</p>
+          <a class="pill pill-light ripple-target" href="https://github.com/Tuhinmandal1" target="_blank" rel="noopener">All on GitHub ↗</a>
         </div>
       </div>
 
@@ -170,7 +325,7 @@
           <h3>SMART <em>e-waste</em><br>SORTING SYSTEM</h3>
           <p>A smart system that identifies and sorts electronic waste into the right categories — pairing hardware prototyping with software logic to make recycling simpler and more reliable.</p>
           <p class="tags">IoT · Sustainability · Embedded</p>
-          <div class="btns"><a class="pill pill-light" href="https://github.com/Tuhinmandal1/smart-e-waste" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="btns"><a class="pill pill-light ripple-target" href="https://github.com/Tuhinmandal1/smart-e-waste" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
 
@@ -190,7 +345,7 @@
           <h3>NAVORA <em>global</em><br>SOLUTIONS</h3>
           <p>A business website for Navora Global Solutions — a clean, responsive, modern web presence built to present services clearly and make it easy for clients to get in touch.</p>
           <p class="tags">Web · Responsive · Business site</p>
-          <div class="btns"><a class="pill pill-light" href="https://github.com/Tuhinmandal1/navoraglobalsolutions" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="btns"><a class="pill pill-light ripple-target" href="https://github.com/Tuhinmandal1/navoraglobalsolutions" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
 
@@ -216,71 +371,9 @@
           <h3>AIR X <em>flight</em><br>BOOKING SYSTEM</h3>
           <p>AIR X is a flight booking system — search flights, compare options and book seats through a clean, easy-to-use interface.</p>
           <p class="tags">Web · Booking flow · Full-stack</p>
-          <div class="btns"><a class="pill pill-light" href="https://github.com/Tuhinmandal1/AIR-X" target="_blank" rel="noopener">GitHub ↗</a></div>
+          <div class="btns"><a class="pill pill-light ripple-target" href="https://github.com/Tuhinmandal1/AIR-X" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
-    </section>
-
-    <!-- ============ EXPERIENCE (horizontal shelf) ============ -->
-    <section class="shelf" id="experience" data-section="experience">
-      <div class="shelf-sticky">
-        <div class="shelf-intro">
-          <h2>Experience<br>&amp; <em>achievements.</em></h2>
-          <p>Where I study, what I’ve won, and what I’ve built so far.</p>
-          <a class="pill pill-light" href="https://github.com/Tuhinmandal1" target="_blank" rel="noopener">See my code ↗</a>
-          <p class="shelf-hint">SCROLL TO SLIDE <span class="shelf-bar"><i></i></span></p>
-        </div>
-        <div class="shelf-view">
-          <div class="shelf-track" id="shelfTrack">
-
-            <article class="card">
-              <span class="card-n">01 / EDUCATION</span>
-              <h3>SRM Institute of Science and Technology</h3>
-              <p class="sub">B.Tech — Computer Science Engineering</p>
-              <p class="spec">Specialization: Artificial Intelligence &amp; Machine Learning</p>
-              <ul class="plain"><li>Data structures &amp; algorithms</li><li>Machine learning &amp; generative AI</li><li>Software engineering</li></ul>
-            </article>
-
-            <article class="card">
-              <span class="card-n">02 / ACHIEVEMENTS</span>
-              <h3>Open National-Level <em>Gold Medal</em></h3>
-              <p class="sub">Skating</p>
-              <ul class="plain"><li>Open National-Level Gold Medal in Skating.</li><li>Academic and technical project development.</li></ul>
-              <div class="medal" aria-hidden="true">🥇</div>
-            </article>
-
-            <article class="card">
-              <span class="card-n">03 / PRACTICAL EXPERIENCE</span>
-              <h3>Hands-on <em>building</em></h3>
-              <ul class="plain lg"><li>AI-powered application development.</li><li>Healthcare technology projects.</li><li>Hardware and embedded systems prototyping.</li></ul>
-            </article>
-
-            <article class="card card-certs">
-              <span class="card-n">04 / CERTIFICATIONS</span>
-              <h3>Verified <em>credentials</em></h3>
-              <ul class="certs" id="certList"></ul>
-            </article>
-
-            <article class="card card-end">
-              <span class="card-n">05 / NEXT</span>
-              <h3>Have an idea?<br><em>Let’s build it.</em></h3>
-              <a class="pill pill-light" href="#contact">Get in touch ↗</a>
-            </article>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PLAYGROUND (brick-breaker) ============ -->
-    <section class="play" id="playground" data-section="experience">
-      <p class="play-cap"><span>Break it if you can. It still ships.</span></p>
-      <div class="play-wrap" id="playWrap">
-        <canvas id="game"></canvas>
-        <button class="pill pill-ghost play-btn" id="playBtn" type="button">PLAY</button>
-        <p class="play-msg" id="playMsg"></p>
-      </div>
-      <p class="play-help">Move your mouse / finger to steer the paddle · Space to launch</p>
     </section>
 
     <!-- ============ BUILD FOR YOU (embedded scroll showcase) ============ -->
@@ -297,12 +390,12 @@
       <div class="build-main">
         <header class="bfy-band-head bfy-anim" style="--d:0ms">
           <div>
-            <p class="label">Build for you · Products &amp; Apps</p>
+            <p class="label">Build for you · Live Products &amp; APKs</p>
             <h2 class="sel">BUILT <em>for you</em></h2>
           </div>
           <div class="bfy-band-sub">
-            <p>Websites and Android apps ready to explore — preview each live product below or download the APK directly.</p>
-            <a class="pill pill-ghost" href="build-for-you.html">Open full page ↗</a>
+            <p>Websites and Android apps ready to explore — preview each live product below, visit it directly, or download the APK.</p>
+            <a class="pill pill-ghost ripple-target" href="build-for-you.html">Open standalone view ↗</a>
           </div>
         </header>
 
@@ -371,12 +464,12 @@
           </div>
 
           <div class="bfy-cta-wrap bfy-anim" style="--d:430ms">
-            <a class="visit-btn" href="https://locubby.vercel.app/" aria-label="Visit Locubby website">
+            <a class="visit-btn ripple-target" href="https://locubby.vercel.app/" aria-label="Visit Locubby website">
               <span class="visit-ring" aria-hidden="true"></span>
               <span class="visit-bg" aria-hidden="true"></span>
               <span class="visit-label">Visit <span class="visit-arrow" aria-hidden="true">↗</span></span>
             </a>
-            <a class="apk-btn" href="downloads/locubby-v1.2.0.apk" download="locubby-v1.2.0.apk" aria-label="Download Locubby APK">
+            <a class="apk-btn ripple-target" href="downloads/locubby-v1.2.0.apk" download="locubby-v1.2.0.apk" aria-label="Download Locubby APK">
               <span class="apk-bg" aria-hidden="true"></span>
               <span class="apk-label">
                 <svg class="apk-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
@@ -451,12 +544,12 @@
           </div>
 
           <div class="bfy-cta-wrap bfy-anim" style="--d:430ms">
-            <a class="visit-btn" href="https://chitthisaathi.vercel.app/" aria-label="Visit ChitthiSaathi website">
+            <a class="visit-btn ripple-target" href="https://chitthisaathi.vercel.app/" aria-label="Visit ChitthiSaathi website">
               <span class="visit-ring" aria-hidden="true"></span>
               <span class="visit-bg" aria-hidden="true"></span>
               <span class="visit-label">Visit <span class="visit-arrow" aria-hidden="true">↗</span></span>
             </a>
-            <a class="apk-btn" href="downloads/ChitthiSaathi.apk" download="ChitthiSaathi.apk" aria-label="Download ChitthiSaathi APK">
+            <a class="apk-btn ripple-target" href="downloads/ChitthiSaathi.apk" download="ChitthiSaathi.apk" aria-label="Download ChitthiSaathi APK">
               <span class="apk-bg" aria-hidden="true"></span>
               <span class="apk-label">
                 <svg class="apk-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
@@ -531,12 +624,12 @@
           </div>
 
           <div class="bfy-cta-wrap bfy-anim" style="--d:430ms">
-            <a class="visit-btn" href="https://weft-tau-lime.vercel.app/" aria-label="Visit Weft website">
+            <a class="visit-btn ripple-target" href="https://weft-tau-lime.vercel.app/" aria-label="Visit Weft website">
               <span class="visit-ring" aria-hidden="true"></span>
               <span class="visit-bg" aria-hidden="true"></span>
               <span class="visit-label">Visit <span class="visit-arrow" aria-hidden="true">↗</span></span>
             </a>
-            <a class="apk-btn" href="downloads/Weft.apk" download="Weft.apk" aria-label="Download Weft APK">
+            <a class="apk-btn ripple-target" href="downloads/Weft.apk" download="Weft.apk" aria-label="Download Weft APK">
               <span class="apk-bg" aria-hidden="true"></span>
               <span class="apk-label">
                 <svg class="apk-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
@@ -611,7 +704,7 @@
           </div>
 
           <div class="bfy-cta-wrap bfy-anim" style="--d:430ms">
-            <a class="visit-btn" href="https://handover-lime.vercel.app/" aria-label="Visit Handover website">
+            <a class="visit-btn ripple-target" href="https://handover-lime.vercel.app/" aria-label="Visit Handover website">
               <span class="visit-ring" aria-hidden="true"></span>
               <span class="visit-bg" aria-hidden="true"></span>
               <span class="visit-label">Visit <span class="visit-arrow" aria-hidden="true">↗</span></span>
@@ -621,7 +714,190 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- ============ EXPERIENCE (horizontal shelf) ============ -->
+    <section class="shelf" id="experience" data-section="experience">
+      <div class="shelf-sticky">
+        <div class="shelf-intro">
+          <h2>Experience<br>&amp; <em>achievements.</em></h2>
+          <p>Where I study, what I’ve won, and what I’ve built so far.</p>
+          <a class="pill pill-light ripple-target" href="https://github.com/Tuhinmandal1" target="_blank" rel="noopener">See my code ↗</a>
+          <p class="shelf-hint">SCROLL TO SLIDE <span class="shelf-bar"><i></i></span></p>
+        </div>
+        <div class="shelf-view">
+          <div class="shelf-track" id="shelfTrack">
+            <article class="card">
+              <span class="card-n">01 / EDUCATION</span>
+              <h3>SRM Institute of Science and Technology</h3>
+              <p class="sub">B.Tech — Computer Science Engineering</p>
+              <p class="spec">Specialization: Artificial Intelligence &amp; Machine Learning</p>
+              <ul class="plain"><li>Data structures &amp; algorithms</li><li>Machine learning &amp; generative AI</li><li>Software engineering</li></ul>
+            </article>
+
+            <article class="card">
+              <span class="card-n">02 / ACHIEVEMENTS</span>
+              <h3>Open National-Level <em>Gold Medal</em></h3>
+              <p class="sub">Skating</p>
+              <ul class="plain"><li>Open National-Level Gold Medal in Skating.</li><li>Academic and technical project development.</li></ul>
+              <div class="medal" aria-hidden="true">🥇</div>
+            </article>
+
+            <article class="card">
+              <span class="card-n">03 / PRACTICAL EXPERIENCE</span>
+              <h3>Hands-on <em>building</em></h3>
+              <ul class="plain lg"><li>AI-powered application development.</li><li>Healthcare technology projects.</li><li>Hardware and embedded systems prototyping.</li></ul>
+            </article>
+
+            <article class="card card-certs">
+              <span class="card-n">04 / CERTIFICATIONS</span>
+              <h3>Verified <em>credentials</em></h3>
+              <ul class="certs" id="certList"></ul>
+            </article>
+
+            <article class="card card-end">
+              <span class="card-n">05 / NEXT</span>
+              <h3>Have an idea?<br><em>Let’s build it.</em></h3>
+              <a class="pill pill-light ripple-target" href="#contact">Get in touch ↗</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAYGROUND (brick-breaker) ============ -->
+    <section class="play" id="playground" data-section="experience">
+      <p class="play-cap"><span>Break it if you can. It still ships.</span></p>
+      <div class="play-wrap" id="playWrap">
+        <canvas id="game"></canvas>
+        <button class="pill pill-ghost play-btn" id="playBtn" type="button">PLAY</button>
+        <p class="play-msg" id="playMsg"></p>
+      </div>
+      <p class="play-help">Move your mouse / finger to steer the paddle · Space to launch</p>
+    </section>
+
+    <!-- ============ HOW I WORK & READINESS METER ============ -->
+    <section class="section process-band" id="how-i-work" data-section="how-i-work">
+      <div class="process-inner">
+        <div class="process-head reveal">
+          <div>
+            <p class="label">How I Work</p>
+            <h2 class="sel">SIMPLE STEPS, <em>zero guesswork.</em></h2>
+          </div>
+          <p class="process-sub">Click any stage to inspect deliverables, or check your project readiness below.</p>
+        </div>
+
+        <div class="hiw-spine" aria-hidden="true"><div class="hiw-spine-fill" id="hiwSpineFill"></div></div>
+
+        <ol class="steps" id="steps">
+          <li class="st is-active reveal" data-step="0" tabindex="0">
+            <span class="num"><b>01</b></span>
+            <h3>We talk</h3>
+            <p>You share what you need or what is slowing work down. I ask the right questions until the goal is crystal clear.</p>
+            <span class="step-tag">Day 1 · Discovery</span>
+          </li>
+          <li class="st reveal" data-step="1" tabindex="0">
+            <span class="num"><b>02</b></span>
+            <h3>Scope &amp; fair quote</h3>
+            <p>You receive a clear breakdown of deliverables, timeline, and a negotiable price before any work begins.</p>
+            <span class="step-tag">Written agreement</span>
+          </li>
+          <li class="st reveal" data-step="2" tabindex="0">
+            <span class="num"><b>03</b></span>
+            <h3>Build with previews</h3>
+            <p>You inspect live working previews along the way — adjustments happen early with zero end-of-project surprises.</p>
+            <span class="step-tag">Interactive milestones</span>
+          </li>
+          <li class="st reveal" data-step="3" tabindex="0">
+            <span class="num"><b>04</b></span>
+            <h3>Launch &amp; handover</h3>
+            <p>Everything goes live cleanly. You get your source files, logins, walkthrough, and ongoing care if desired.</p>
+            <span class="step-tag">Full ownership</span>
+          </li>
+        </ol>
+
+        <div class="step-detail reveal" id="stepDetail" aria-live="polite">
+          <span class="sd-badge">Stage 01</span>
+          <p id="sdText">No long forms or agency jargon — just a focused 15-minute chat on WhatsApp or email to align on what will actually move the needle for you.</p>
+        </div>
+
+        <div class="avoid-grid">
+          <div class="avoid-card reveal">
+            <span>01 · Direct access</span>
+            <h3>You talk to the builder</h3>
+            <p>No account managers translating your feedback. Every message goes straight to the person designing and writing the code.</p>
+          </div>
+          <div class="avoid-card reveal">
+            <span>02 · Plain language</span>
+            <h3>No bloated tech or jargon</h3>
+            <p>Clean, fast builds without heavy drag-and-drop templates or unnecessary complexity you don’t need to pay for.</p>
+          </div>
+          <div class="avoid-card reveal">
+            <span>03 · Zero lock-in</span>
+            <h3>Full ownership at handover</h3>
+            <p>You keep your source code, editable decks, social creatives, and accounts — with optional ₹999/mo care if desired.</p>
+          </div>
+        </div>
+
+        <div class="readiness-box reveal" id="readinessBox">
+          <div>
+            <p class="label">Quick Check</p>
+            <h3 class="readiness-title">Are you ready to start?</h3>
+            <p class="readiness-sub">You don’t need a 20-page brief. Tick whichever of these you already have in mind:</p>
+            <div class="r-list">
+              <label class="r-check"><input type="checkbox" checked><span>I know the main service I need (website, app, bot, or design)</span></label>
+              <label class="r-check"><input type="checkbox"><span>I have a rough idea of what I want visitors to do</span></label>
+              <label class="r-check"><input type="checkbox"><span>I have a budget range or deadline in mind</span></label>
+              <label class="r-check"><input type="checkbox"><span>I can share 1–2 examples or notes about my business</span></label>
+            </div>
+          </div>
+          <div class="r-meter">
+            <div class="r-ring-wrap">
+              <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+                <circle class="r-ring-bg" cx="55" cy="55" r="44"/>
+                <circle class="r-ring-fg" id="rRingFg" cx="55" cy="55" r="44"/>
+              </svg>
+              <span class="r-pct" id="rPct">25%</span>
+            </div>
+            <p class="r-msg" id="rMsg">Great start! We can shape the rest together during our initial chat.</p>
+            <a class="pill pill-light ripple-target" href="#contact">Send a quick brief →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq-band" id="faq" data-section="how-i-work">
+      <div class="faq-layout">
+        <div class="reveal">
+          <p class="label">Common Questions</p>
+          <h2 class="sel">CLEAR ANSWERS <em>before you reach out.</em></h2>
+          <p class="faq-lead">Still unsure which service fits? Send a quick message below or tap WhatsApp and I will point you in the right direction.</p>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>Are the listed prices final or negotiable?</span><i aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-in"><p>They are honest starting points. Depending on the number of pages, features, or urgency, we can adjust the scope and negotiate a rate that feels fair for both of us.</p></div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>How quickly can a landing page or PPT design be delivered?</span><i aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-in"><p>PPT decks, social media packs, and technical docs usually take 2–4 days. Landing pages and AI chatbot prototypes typically ship in 4–7 days, while full business sites or small apps take 1–2 weeks.</p></div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>What does Website Maintenance (₹999/month) cover?</span><i aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-in"><p>Regular backups, uptime &amp; speed monitoring, broken-link or layout fixes, text/image updates, and quick adjustments so your site never feels outdated or goes down silently.</p></div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>Do I get full ownership of my website, app, or design files?</span><i aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-in"><p>Yes, 100%. Upon handover you receive all source code, editable design files, documentation, and account credentials with zero lock-in.</p></div></div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>Can I combine multiple services (e.g., website + social creatives)?</span><i aria-hidden="true"></i></button>
+            <div class="faq-a"><div class="faq-a-in"><p>Absolutely. Bundling a website with social media graphics, an AI chatbot, or documentation comes with a customized package discount.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT & PROMISE QUOTE FOOTER ============ -->
     <section class="contact" id="contact" data-section="contact">
       <div class="marble" aria-hidden="true">
         <svg width="100%" height="100%" preserveAspectRatio="none">
@@ -635,16 +911,51 @@
 
       <div class="contact-grid">
         <div class="contact-l reveal">
-          <p class="avail"><i></i> AVAILABLE FOR WORK</p>
-          <h2 class="chrome">Get in touch</h2>
-          <p class="lead">Open for projects, internships and collaborations — AI apps and web products in particular. Write your message below and send it by email or WhatsApp.</p>
+          <p class="avail"><i></i> AVAILABLE FOR WORK · 24H REPLIES</p>
+          <h2 class="chrome">Tell me what you want to build.</h2>
+          <p class="lead">Open for client builds, internships, and AI/web collaborations. Pick a topic below or write your own brief — deliver directly to my inbox or jump straight into WhatsApp.</p>
 
-          <form class="cform" id="cform" onsubmit="return false">
-            <label><span>Your name</span><input id="cName" type="text" placeholder="e.g. Ananya" autocomplete="name"></label>
-            <label><span>Message</span><textarea id="cMsg" rows="3" placeholder="Tell me about your idea…"></textarea></label>
+          <div class="quick-chips" aria-label="Quick topic selector">
+            <span>Quick fill:</span>
+            <button type="button" class="qchip" data-pick="Landing page (₹2,999)">Landing page</button>
+            <button type="button" class="qchip" data-pick="Business website (₹4,999)">Business site</button>
+            <button type="button" class="qchip" data-pick="AI chatbot prototype (₹3,999)">AI chatbot</button>
+            <button type="button" class="qchip" data-pick="Small app development (₹4,999)">Small app</button>
+            <button type="button" class="qchip" data-pick="PPT design (₹799)">PPT design</button>
+          </div>
+
+          <form class="cform" id="cform" novalidate>
+            <div class="cform-two">
+              <label><span>Your name</span><input id="cName" type="text" placeholder="e.g. Aarav Sharma" autocomplete="name" required></label>
+              <label><span>Email or phone</span><input id="cReach" type="text" placeholder="How should I reply?" autocomplete="email"></label>
+            </div>
+            <div class="cform-two">
+              <label><span>Service / Topic</span>
+                <select id="cService">
+                  <option value="General inquiry / Portfolio connect">General inquiry / Collaboration</option>
+                  <option value="Landing page (₹2,999)">Landing page — ₹2,999</option>
+                  <option value="Business website (₹4,999)">Business website — ₹4,999</option>
+                  <option value="Website maintenance (₹999/month)">Website maintenance — ₹999/month</option>
+                  <option value="AI chatbot prototype (₹3,999)">AI chatbot prototype — ₹3,999</option>
+                  <option value="Small app development (₹4,999)">Small app development — ₹4,999</option>
+                  <option value="PPT design (₹799)">PPT design — ₹799</option>
+                  <option value="10 social media designs (₹999)">10 social media designs — ₹999</option>
+                  <option value="Technical documentation (₹999)">Technical documentation — ₹999</option>
+                  <option value="Custom bundle / Negotiable quote">Custom bundle / Negotiable quote</option>
+                </select>
+              </label>
+              <label><span>Budget / timeline (optional)</span><input id="cBudget" type="text" placeholder="e.g. ₹4,000 · This week"></label>
+            </div>
+            <label><span>About your project or idea</span><textarea id="cMsg" rows="3" placeholder="Tell me what you want to build, any references, or questions…"></textarea></label>
+            <p class="form-err" id="cErr" role="alert" hidden></p>
             <div class="cbtns">
-              <a class="pill pill-light" id="btnWa" href="#" target="_blank" rel="noopener">Message on WhatsApp <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.200-3.500-8.500ZM12 21.900c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-3.700 1 1-3.600-.2-.4A9.900 9.900 0 0 1 2.100 12C2.100 6.500 6.500 2.100 12 2.100c2.600 0 5.100 1 7 2.900a9.800 9.800 0 0 1 2.900 7c0 5.500-4.400 9.900-9.900 9.900Zm5.400-7.400c-.3-.1-1.800-.9-2-1s-.5-.1-.7.100l-.9 1.100c-.2.200-.3.200-.6.100a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500 1.900.8 2.600.9 3.500.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.3Z"/></svg></a>
-              <a class="pill pill-ghost" id="btnMail" href="#">Send an email <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+              <button class="pill pill-light ripple-target" id="btnSubmit" type="submit">Send to Tuhin ↗</button>
+              <a class="pill pill-wa ripple-target" id="btnWa" href="#" target="_blank" rel="noopener">WhatsApp <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5ZM12 21.9c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2.1 12C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.9-9.9 9.9Zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg></a>
+              <a class="pill pill-ghost ripple-target" id="btnMail" href="#">Email App</a>
+            </div>
+            <div class="cform-out" id="cOut" hidden>
+              <strong id="cOutTitle">Message ready!</strong>
+              <p id="cOutNote"></p>
             </div>
           </form>
         </div>
@@ -655,6 +966,10 @@
             <dt>Phone / WhatsApp</dt><dd><a id="cPhone" href="#"></a></dd>
             <dt>Based in</dt><dd id="cLoc"></dd>
           </dl>
+          <div class="wa-mini">
+            <dt>Live WhatsApp Preview</dt>
+            <p class="wa-preview" id="waPreview">“Hi Tuhin, I came across your portfolio and would like to connect.”</p>
+          </div>
           <div class="elsewhere">
             <dt>Elsewhere</dt>
             <div class="socials" id="socials"></div>
@@ -662,14 +977,36 @@
         </aside>
       </div>
 
+      <div class="promise-wrap reveal">
+        <span class="label">A promise to every client</span>
+        <blockquote class="promise-quote">“Great work doesn’t shout for attention — it solves real problems, feels effortless, and earns your customers’ trust.”</blockquote>
+        <p class="promise-sign">— Tuhin Mandal · Crafted for real businesses, never cookie-cutter templates</p>
+      </div>
+
       <footer class="footer">
         <p>© <span id="year">2026</span> Tuhin Mandal. All rights reserved.</p>
-        <nav><a href="#home">Home</a><a href="#about">About</a><a href="#service">Services</a><a href="#project">Projects</a><a href="#build-for-you">Build for you</a></nav>
+        <nav>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#service">Services</a>
+          <a href="#skills">Skills</a>
+          <a href="#project">Work</a>
+          <a href="#build-for-you">Build for you</a>
+          <a href="#how-i-work">Process</a>
+        </nav>
       </footer>
     </section>
   </main>
 
-  <a class="handle" href="https://www.instagram.com/tuhin__mandal__/" target="_blank" rel="noopener">@tuhin__mandal__</a>
+  <!-- Scroll Thread Pendulum (Desktop) -->
+  <div class="thread" id="thread" aria-hidden="true"><div class="tl"></div><div class="tc"><div class="tcord"></div></div></div>
+
+  <!-- Floating WhatsApp FAB -->
+  <button type="button" class="wa-fab ripple-target" id="waFab" aria-label="Chat with Tuhin on WhatsApp">
+    <span class="wa-fab-pulse" aria-hidden="true"></span>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.44 15.27L2 22l4.86-1.56A9.98 9.98 0 1 0 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.73-.64-3.04-1.31-5.02-4.38-5.17-4.58-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.31.61-.39.81-.39h.58c.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.41-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.08.13.08.73-.16 1.41z"/></svg>
+    <span class="wa-fab-tip">Chat on WhatsApp</span>
+  </button>
 
   <script src="js/portrait-data.js"></script>
   <script src="js/main.js"></script>
