@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="is-loading">
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
   <!-- ============ INTRO LOADER ============ -->
   <div id="loader" aria-hidden="true">
@@ -44,6 +45,7 @@
       <a href="#how-i-work" data-spy="how-i-work">Process</a>
       <a href="#contact" data-spy="contact">Contact</a>
     </nav>
+    <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
   </header>
 
   <main>
@@ -96,7 +98,7 @@
             <h2 class="big chrome">Intro</h2>
           </div>
           <div class="glass about-card reveal">
-            <p>I don’t just want to learn technology — <strong>I want to build things that make a difference.</strong> I’m <strong>Tuhin Mandal</strong>, a Computer Science Engineering student specializing in <strong>AI &amp; ML at SRMIST</strong>, helping small businesses, startups, and individuals build fast websites, focused apps, AI prototypes, and sharp visual assets.</p>
+            <p class="stmt-scrub">I don’t just want to learn technology — I want to build things that make a difference. I’m Tuhin Mandal, a Computer Science Engineering student specializing in AI &amp; ML at SRMIST, helping small businesses, startups, and individuals build fast websites, focused apps, AI prototypes, and sharp visual assets.</p>
             <p>From turning rough ideas into working applications to designing customer-ready products, I build directly with you — zero agency middlemen, clear pricing, and full ownership.</p>
             <div class="facts">
               <span>B.Tech · CSE (AI &amp; ML)</span>
@@ -169,7 +171,7 @@
         <div class="pricing-head reveal">
           <div>
             <p class="label">Clear &amp; Honest Rates</p>
-            <h3 class="sel">SERVICES <em>&amp; pricing</em></h3>
+            <h3 class="sel rise-words">SERVICES <em>&amp; pricing</em></h3>
           </div>
           <div class="pricing-meta">
             <p>Starting prices give you a clear baseline — final quotes adjust fairly to your exact features and timeline.</p>
@@ -205,7 +207,7 @@
       <div class="pricing-head reveal">
         <div>
           <p class="label">Skills &amp; Tools</p>
-          <h2 class="sel">TOOLS CHOSEN <em>for reliability</em></h2>
+          <h2 class="sel rise-words">TOOLS CHOSEN <em>for reliability</em></h2>
         </div>
         <div class="pricing-meta">
           <p>Tap any tool pill below to see how it directly improves speed, clarity, or cost for your build.</p>
@@ -295,7 +297,7 @@
     <!-- ============ PROJECTS ============ -->
     <section class="section projects" id="project" data-section="project">
       <div class="proj-head">
-        <h2 class="sel reveal">SELECTED <em>work</em></h2>
+        <h2 class="sel reveal rise-words">SELECTED <em>work</em></h2>
         <div class="proj-head-r reveal">
           <p>Engineering portfolio · 3 featured builds. Built with curiosity, shipped with care — every one lives on GitHub.</p>
           <a class="pill pill-light ripple-target" href="https://github.com/Tuhinmandal1" target="_blank" rel="noopener">All on GitHub ↗</a>
@@ -391,7 +393,7 @@
         <header class="bfy-band-head bfy-anim" style="--d:0ms">
           <div>
             <p class="label">Build for you · Live Products &amp; APKs</p>
-            <h2 class="sel">BUILT <em>for you</em></h2>
+            <h2 class="sel rise-words">BUILT <em>for you</em></h2>
           </div>
           <div class="bfy-band-sub">
             <p>Websites and Android apps ready to explore — preview each live product below, visit it directly, or download the APK.</p>
@@ -780,7 +782,7 @@
         <div class="process-head reveal">
           <div>
             <p class="label">How I Work</p>
-            <h2 class="sel">SIMPLE STEPS, <em>zero guesswork.</em></h2>
+            <h2 class="sel rise-words">SIMPLE STEPS, <em>zero guesswork.</em></h2>
           </div>
           <p class="process-sub">Click any stage to inspect deliverables, or check your project readiness below.</p>
         </div>
@@ -869,7 +871,7 @@
       <div class="faq-layout">
         <div class="reveal">
           <p class="label">Common Questions</p>
-          <h2 class="sel">CLEAR ANSWERS <em>before you reach out.</em></h2>
+          <h2 class="sel rise-words">CLEAR ANSWERS <em>before you reach out.</em></h2>
           <p class="faq-lead">Still unsure which service fits? Send a quick message below or tap WhatsApp and I will point you in the right direction.</p>
         </div>
         <div class="faq-list" id="faqList">

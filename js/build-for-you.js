@@ -5,7 +5,6 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isStandalone = document.body.classList.contains("build-page");
 
   /* =========================================================
@@ -29,8 +28,8 @@
   }
 
   /* =========================================================
-     2. BACKGROUND ANIMATION: Morphing Topographic Ribbons +
-        Kinetic Constellation & Interactive Ripples
+     2. BACKGROUND ANIMATION: Morphing Icy Blue + Champagne
+        Topographic Ribbons & Kinetic Constellation
      ========================================================= */
   (() => {
     const canvas = $("#buildCanvas");
@@ -55,16 +54,17 @@
     };
 
     function seedNodes() {
-      const count = Math.min(48, Math.max(24, Math.floor((W * H) / 34000)));
+      const count = Math.min(50, Math.max(26, Math.floor((W * H) / 32000)));
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * W,
         y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.32,
-        vy: (Math.random() - 0.5) * 0.32,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
         r: 1.2 + Math.random() * 1.9,
         phase: Math.random() * Math.PI * 2,
-        warm: i % 4 === 0,
-        diamond: i % 5 === 0
+        ice: i % 2 === 0,
+        warm: i % 5 === 0,
+        diamond: i % 4 === 0
       }));
     }
 
@@ -80,29 +80,30 @@
     }
 
     function addPulse(x, y) {
-      pulses.push({ x, y, r: 6, maxR: Math.max(W, H) * 0.42, alpha: 0.55 });
+      pulses.push({ x, y, r: 6, maxR: Math.max(W, H) * 0.44, alpha: 0.6 });
       if (pulses.length > 6) pulses.shift();
     }
 
     function drawRibbons(t) {
-      const lines = 15;
+      const lines = 16;
       const steps = 64;
       const stepX = W / steps;
-      const baseSpread = H * 0.68;
-      const startY = H * 0.16;
+      const baseSpread = H * 0.70;
+      const startY = H * 0.15;
 
       for (let l = 0; l < lines; l++) {
         const ratio = l / (lines - 1);
         const yAnchor = startY + ratio * baseSpread;
-        const isWarm = l % 3 === 1;
+        const isIce = l % 2 === 0;
+        const isWarm = l % 5 === 2;
 
         ctx.beginPath();
         for (let s = 0; s <= steps; s++) {
           const x = s * stepX;
           const nx = x / W;
 
-          const w1 = Math.sin(nx * 5.2 + t * 0.55 + l * 0.34) * 34;
-          const w2 = Math.cos(nx * 9.6 - t * 0.38 + l * 0.62) * 16;
+          const w1 = Math.sin(nx * 5.2 + t * 0.58 + l * 0.34) * 34;
+          const w2 = Math.cos(nx * 9.6 - t * 0.40 + l * 0.62) * 16;
           const w3 = Math.sin(nx * 2.4 + t * 0.25 - ratio * 2.5) * 26;
 
           let y = yAnchor + w1 + w2 + w3;
@@ -111,7 +112,7 @@
             const dx = x - pointer.x;
             const dy = y - pointer.y;
             const dist2 = dx * dx + dy * dy;
-            const radius = 210;
+            const radius = 220;
             if (dist2 < radius * radius) {
               const dist = Math.sqrt(dist2);
               const force = Math.pow(1 - dist / radius, 2);
@@ -135,23 +136,27 @@
           else ctx.lineTo(x, y);
         }
 
-        const depthAlpha = 0.055 + Math.sin(ratio * Math.PI) * 0.11;
-        ctx.strokeStyle = isWarm
-          ? `rgba(214, 205, 185, ${depthAlpha.toFixed(3)})`
-          : `rgba(205, 210, 220, ${(depthAlpha * 0.85).toFixed(3)})`;
-        ctx.lineWidth = isWarm ? 1.15 : 0.9;
+        const depthAlpha = 0.065 + Math.sin(ratio * Math.PI) * 0.13;
+        if (isWarm) {
+          ctx.strokeStyle = `rgba(214, 205, 185, ${depthAlpha.toFixed(3)})`;
+        } else if (isIce) {
+          ctx.strokeStyle = `rgba(125, 211, 252, ${depthAlpha.toFixed(3)})`;
+        } else {
+          ctx.strokeStyle = `rgba(224, 242, 254, ${(depthAlpha * 0.72).toFixed(3)})`;
+        }
+        ctx.lineWidth = isIce ? 1.2 : 0.9;
         ctx.stroke();
       }
     }
 
     function drawNodes(t) {
-      const linkDist = Math.min(165, Math.max(105, W * 0.11));
+      const linkDist = Math.min(170, Math.max(105, W * 0.115));
       const linkDist2 = linkDist * linkDist;
 
       for (const n of nodes) {
-        const angle = Math.sin(n.x * 0.0025 + t * 0.2) + Math.cos(n.y * 0.0025 - t * 0.18);
-        n.vx += Math.cos(angle) * 0.006;
-        n.vy += Math.sin(angle) * 0.006;
+        const angle = Math.sin(n.x * 0.0025 + t * 0.22) + Math.cos(n.y * 0.0025 - t * 0.2);
+        n.vx += Math.cos(angle) * 0.0065;
+        n.vy += Math.sin(angle) * 0.0065;
 
         if (pointer.active) {
           const dx = pointer.x - n.x;
@@ -159,7 +164,7 @@
           const d2 = dx * dx + dy * dy;
           if (d2 < 240 * 240 && d2 > 4) {
             const d = Math.sqrt(d2);
-            const swirl = (1 - d / 240) * 0.045;
+            const swirl = (1 - d / 240) * 0.048;
             n.vx += (-dy / d) * swirl + (dx / d) * swirl * 0.25;
             n.vy += (dx / d) * swirl + (dy / d) * swirl * 0.25;
           }
@@ -176,7 +181,7 @@
         else if (n.y > H + 20) n.y = -20;
       }
 
-      ctx.lineWidth = 0.75;
+      ctx.lineWidth = 0.8;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
@@ -185,10 +190,10 @@
           const dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < linkDist2) {
-            const alpha = (1 - Math.sqrt(d2) / linkDist) * 0.17;
-            ctx.strokeStyle = (a.warm || b.warm)
-              ? `rgba(214, 205, 185, ${alpha.toFixed(3)})`
-              : `rgba(237, 237, 238, ${(alpha * 0.75).toFixed(3)})`;
+            const alpha = (1 - Math.sqrt(d2) / linkDist) * 0.21;
+            ctx.strokeStyle = (a.ice || b.ice)
+              ? `rgba(125, 211, 252, ${alpha.toFixed(3)})`
+              : `rgba(214, 205, 185, ${(alpha * 0.82).toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -200,9 +205,9 @@
           const dx = a.x - pointer.x;
           const dy = a.y - pointer.y;
           const d2 = dx * dx + dy * dy;
-          if (d2 < 170 * 170) {
-            const alpha = (1 - Math.sqrt(d2) / 170) * 0.26;
-            ctx.strokeStyle = `rgba(214, 205, 185, ${alpha.toFixed(3)})`;
+          if (d2 < 175 * 175) {
+            const alpha = (1 - Math.sqrt(d2) / 175) * 0.32;
+            ctx.strokeStyle = `rgba(186, 230, 253, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -212,17 +217,17 @@
       }
 
       for (const n of nodes) {
-        const twinkle = 0.45 + 0.45 * Math.sin(t * 1.6 + n.phase);
-        const fill = n.warm
-          ? `rgba(214, 205, 185, ${twinkle.toFixed(3)})`
-          : `rgba(237, 237, 238, ${(twinkle * 0.8).toFixed(3)})`;
+        const twinkle = 0.45 + 0.48 * Math.sin(t * 1.7 + n.phase);
+        let fill = `rgba(224, 242, 254, ${(twinkle * 0.85).toFixed(3)})`;
+        if (n.ice) fill = `rgba(125, 211, 252, ${twinkle.toFixed(3)})`;
+        else if (n.warm) fill = `rgba(214, 205, 185, ${twinkle.toFixed(3)})`;
 
         ctx.fillStyle = fill;
         if (n.diamond) {
           ctx.save();
           ctx.translate(n.x, n.y);
-          ctx.rotate(t * 0.4 + n.phase);
-          const s = n.r * 1.45;
+          ctx.rotate(t * 0.45 + n.phase);
+          const s = n.r * 1.5;
           ctx.fillRect(-s * 0.5, -s * 0.5, s, s);
           ctx.restore();
         } else {
@@ -231,11 +236,11 @@
           ctx.fill();
         }
 
-        if (n.warm && twinkle > 0.78) {
-          ctx.strokeStyle = `rgba(214, 205, 185, ${((twinkle - 0.78) * 1.1).toFixed(3)})`;
-          ctx.lineWidth = 0.8;
+        if (n.ice && twinkle > 0.78) {
+          ctx.strokeStyle = `rgba(125, 211, 252, ${((twinkle - 0.78) * 1.3).toFixed(3)})`;
+          ctx.lineWidth = 0.85;
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r * 3.4, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, n.r * 3.5, 0, Math.PI * 2);
           ctx.stroke();
         }
       }
@@ -244,7 +249,7 @@
     function drawPulses() {
       for (let i = pulses.length - 1; i >= 0; i--) {
         const p = pulses[i];
-        p.r += 4.2;
+        p.r += 4.4;
         p.alpha *= 0.968;
 
         if (p.alpha < 0.015 || p.r > p.maxR) {
@@ -252,15 +257,15 @@
           continue;
         }
 
-        ctx.strokeStyle = `rgba(214, 205, 185, ${p.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = `rgba(125, 211, 252, ${p.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.stroke();
 
         if (p.r > 26) {
-          ctx.strokeStyle = `rgba(255, 255, 255, ${(p.alpha * 0.45).toFixed(3)})`;
-          ctx.lineWidth = 0.7;
+          ctx.strokeStyle = `rgba(214, 205, 185, ${(p.alpha * 0.55).toFixed(3)})`;
+          ctx.lineWidth = 0.8;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r - 22, 0, Math.PI * 2);
           ctx.stroke();
@@ -270,18 +275,18 @@
 
     function drawCursorGlow() {
       if (!pointer.active) return;
-      const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 160);
-      g.addColorStop(0, "rgba(214, 205, 185, 0.08)");
-      g.addColorStop(0.5, "rgba(170, 176, 189, 0.03)");
-      g.addColorStop(1, "rgba(5, 5, 6, 0)");
+      const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 175);
+      g.addColorStop(0, "rgba(56, 189, 248, 0.12)");
+      g.addColorStop(0.5, "rgba(186, 230, 253, 0.04)");
+      g.addColorStop(1, "rgba(5, 7, 10, 0)");
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, 160, 0, Math.PI * 2);
+      ctx.arc(pointer.x, pointer.y, 175, 0, Math.PI * 2);
       ctx.fill();
     }
 
     function frame(now) {
-      if (!visible && !reduceMotion) {
+      if (!visible) {
         rafId = 0;
         return;
       }
@@ -298,12 +303,12 @@
       drawNodes(t);
       drawPulses();
 
-      if (!reduceMotion && visible) rafId = requestAnimationFrame(frame);
+      if (visible) rafId = requestAnimationFrame(frame);
       else rafId = 0;
     }
 
     function startLoop() {
-      if (!rafId && visible && !reduceMotion && !document.hidden) {
+      if (!rafId && visible && !document.hidden) {
         rafId = requestAnimationFrame(frame);
       }
     }
@@ -331,7 +336,7 @@
       if (!band.contains(e.target)) return;
       updatePointer(e.clientX, e.clientY);
       const r = canvas.getBoundingClientRect();
-      if (!reduceMotion) addPulse(e.clientX - r.left, e.clientY - r.top);
+      addPulse(e.clientX - r.left, e.clientY - r.top);
     }, { passive: true });
 
     document.documentElement.addEventListener("mouseleave", () => {
@@ -344,12 +349,11 @@
           visible = entry.isIntersecting;
           if (visible) startLoop();
         });
-      }, { rootMargin: "120px 0px" });
+      }, { rootMargin: "160px 0px" });
       visObserver.observe(band);
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (reduceMotion) return;
       if (document.hidden) {
         cancelAnimationFrame(rafId);
         rafId = 0;
@@ -361,19 +365,11 @@
     let rt;
     window.addEventListener("resize", () => {
       clearTimeout(rt);
-      rt = setTimeout(() => {
-        resize();
-        if (reduceMotion) frame(performance.now());
-      }, 150);
+      rt = setTimeout(resize, 150);
     });
 
     resize();
-    if (reduceMotion) {
-      visible = true;
-      frame(performance.now());
-    } else {
-      startLoop();
-    }
+    startLoop();
   })();
 
   /* =========================================================
@@ -406,9 +402,7 @@
       });
     };
 
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      allAnims.forEach(el => el.classList.add("in"));
-    } else {
+    if ("IntersectionObserver" in window) {
       const secIo = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -425,9 +419,9 @@
       window.addEventListener("hashchange", () => setTimeout(revealVisibleNow, 60));
       window.addEventListener("load", revealVisibleNow);
       requestAnimationFrame(revealVisibleNow);
+    } else {
+      allAnims.forEach(el => el.classList.add("in"));
     }
-
-    if (reduceMotion) return;
 
     $$(".bfy-media").forEach(wrap => {
       const frame = $(".bfy-frame", wrap);

@@ -29,8 +29,10 @@ const CERTS = [
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = x => x * x * (3 - 2 * x);
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Always enable interactive motion, intro, pendulums, and scroll animations regardless of OS window-minimize flags
+const reduceMotion = false;
 
 const openWhatsApp = msg => {
   const text = msg || CONFIG.defaultMessage;
@@ -39,7 +41,6 @@ const openWhatsApp = msg => {
 
 /* ---------- click ripple ---------- */
 document.addEventListener("pointerdown", e => {
-  if (reduceMotion) return;
   const t = e.target.closest(".ripple-target");
   if (!t) return;
   const r = t.getBoundingClientRect();
@@ -68,6 +69,7 @@ const intro = (() => {
     nameEl.appendChild(s);
   });
   let skipped = false;
+  let started = false;
   let onDone = () => {};
 
   async function finish() {
@@ -76,38 +78,44 @@ const intro = (() => {
     document.body.classList.add("ready");
     loader.classList.add("done");
     onDone();
-    await wait(1000);
+    await wait(950);
     loader.remove();
   }
 
   async function play() {
-    if (reduceMotion) return finish();
+    if (started) return;
+    started = true;
     const glow = $(".loader-glow"), dot = $(".loader-dot"), port = $(".loader-portfolio");
     const step = async ms => { await wait(ms); return skipped; };
-    glow.classList.add("on");
-    if (await step(350)) return;
-    dot.classList.add("on");
-    if (await step(750)) return;
-    dot.classList.add("bar");
+    glow?.classList.add("on");
+    if (await step(300)) return;
+    dot?.classList.add("on");
     if (await step(650)) return;
-    dot.classList.add("gone");
+    dot?.classList.add("bar");
+    if (await step(580)) return;
+    dot?.classList.add("gone");
     const letters = $$("span", nameEl);
-    for (const l of letters) { l.classList.add("on"); if (await step(75)) return; }
-    if (await step(1100)) return;
+    for (const l of letters) { l.classList.add("on"); if (await step(68)) return; }
+    if (await step(950)) return;
     nameEl.classList.add("out");
-    if (await step(450)) return;
-    port.classList.add("on");
-    if (await step(1300)) return;
+    if (await step(420)) return;
+    port?.classList.add("on");
+    if (await step(1100)) return;
     finish();
   }
 
   $("#loaderSkip")?.addEventListener("click", () => { skipped = true; finish(); });
-  window.addEventListener("load", () => setTimeout(play, 200));
+  if (document.readyState === "complete") {
+    setTimeout(play, 120);
+  } else {
+    window.addEventListener("load", () => setTimeout(play, 140), { once: true });
+    document.addEventListener("DOMContentLoaded", () => setTimeout(play, 260), { once: true });
+  }
   return { onDone: fn => { onDone = fn; } };
 })();
 
 /* =========================================================
-   3. PARTICLE PORTRAIT (hero)
+   3. PARTICLE PORTRAIT (hero with icy blue glacial shimmer)
    ========================================================= */
 (() => {
   const canvas = $("#portrait");
@@ -176,7 +184,7 @@ const intro = (() => {
     if (!visible) return;
     const sp = clamp(window.scrollY / (H * 0.75), 0, 1);
     ctx.clearRect(0, 0, W, H);
-    const R = 85, R2 = R * R;
+    const R = 90, R2 = R * R;
 
     for (const p of parts) {
       if (!started || now < p.start) {
@@ -202,8 +210,12 @@ const intro = (() => {
 
     const fade = 1 - sp * .75;
     for (let k = 0; k < BUCKETS; k++) {
-      const v = 70 + (k / (BUCKETS - 1)) * 185;
-      ctx.fillStyle = `rgba(${v * .9 | 0},${v * .95 | 0},${v | 0},${(.35 + k / BUCKETS * .65) * fade})`;
+      const v = 78 + (k / (BUCKETS - 1)) * 177;
+      // Glacial icy-blue highlight on mid-to-bright buckets
+      const rCol = (v * 0.80) | 0;
+      const gCol = (v * 0.94) | 0;
+      const bCol = Math.min(255, (v * 1.08) | 0);
+      ctx.fillStyle = `rgba(${rCol},${gCol},${bCol},${(.38 + k / BUCKETS * .62) * fade})`;
       for (const p of buckets[k]) {
         if (Math.random() < .025) continue;
         ctx.fillRect(p.x, p.y, p.s, p.s);
@@ -226,10 +238,101 @@ const intro = (() => {
 })();
 
 /* =========================================================
-   4. NAV: mobile toggle + floating capsule + scroll-spy
+   3B. GLOBAL ICY BLUE AMBIENT GLACIAL CANVAS
    ========================================================= */
 (() => {
-  const nav = $("#nav"), toggle = $("#navToggle"), links = $("#navLinks");
+  const cv = $("#ambientCanvas");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0, dpr = 1, motes = [], mx = 0.5, my = 0.5, lastY = window.scrollY;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = W * dpr;
+    cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(44, Math.max(20, Math.floor((W * H) / 38000)));
+    motes = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.9 + Math.random() * 1.8,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -0.12 - Math.random() * 0.25,
+      ph: Math.random() * 6.28,
+      ice: i % 2 === 0
+    }));
+  }
+
+  window.addEventListener("pointermove", e => {
+    mx += (e.clientX / Math.max(1, W) - mx) * 0.12;
+    my += (e.clientY / Math.max(1, H) - my) * 0.12;
+  }, { passive: true });
+
+  function draw(now) {
+    requestAnimationFrame(draw);
+    if (document.hidden) return;
+    const t = now * 0.001;
+    const y = window.scrollY;
+    const dy = clamp((y - lastY) * 0.35, -12, 12);
+    lastY = y;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle icy aurora radial glow following pointer gently
+    const gx = mx * W, gy = my * H;
+    const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.min(W, H) * 0.42);
+    g.addColorStop(0, "rgba(56, 189, 248, 0.065)");
+    g.addColorStop(0.55, "rgba(186, 230, 253, 0.02)");
+    g.addColorStop(1, "rgba(5, 7, 10, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Flowing glacial ribbon wave tied to scroll
+    ctx.lineWidth = 1;
+    for (let r = 0; r < 2; r++) {
+      ctx.beginPath();
+      const base = H * (0.28 + r * 0.44);
+      for (let x = 0; x <= W; x += 36) {
+        const wy = base + Math.sin(x * 0.0032 + t * 0.45 + y * 0.002 + r * 1.4) * 32;
+        if (x === 0) ctx.moveTo(x, wy);
+        else ctx.lineTo(x, wy);
+      }
+      ctx.strokeStyle = r === 0 ? "rgba(125, 211, 252, 0.06)" : "rgba(214, 205, 185, 0.04)";
+      ctx.stroke();
+    }
+
+    // Drifting frost motes
+    for (const m of motes) {
+      m.x += m.vx + Math.sin(t + m.ph) * 0.12;
+      m.y += m.vy - dy * 0.25;
+      if (m.y < -12) m.y = H + 12;
+      if (m.y > H + 12) m.y = -12;
+      if (m.x < -12) m.x = W + 12;
+      if (m.x > W + 12) m.x = -12;
+
+      const alpha = 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.8 + m.ph));
+      ctx.fillStyle = m.ice
+        ? `rgba(125, 211, 252, ${alpha.toFixed(3)})`
+        : `rgba(224, 242, 254, ${(alpha * 0.75).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 160); });
+  resize();
+  requestAnimationFrame(draw);
+})();
+
+/* =========================================================
+   4. NAV: mobile toggle + floating capsule + scroll progress + scroll-spy
+   ========================================================= */
+(() => {
+  const nav = $("#nav"), toggle = $("#navToggle"), links = $("#navLinks"), prog = $("#navProgress");
   if (toggle && links) {
     toggle.addEventListener("click", () => {
       const open = links.classList.toggle("open");
@@ -241,8 +344,16 @@ const intro = (() => {
     }));
   }
 
-  const onScrollNav = () => nav?.classList.toggle("is-scrolled", window.scrollY > 120);
+  const onScrollNav = () => {
+    const y = window.scrollY;
+    nav?.classList.toggle("is-scrolled", y > 110);
+    if (prog) {
+      const total = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      prog.style.setProperty("--sp", clamp(y / total).toFixed(4));
+    }
+  };
   window.addEventListener("scroll", onScrollNav, { passive: true });
+  window.addEventListener("resize", onScrollNav);
   onScrollNav();
 
   const map = {};
@@ -254,35 +365,112 @@ const intro = (() => {
       const a = map[e.target.dataset.section];
       if (a) a.classList.add("active");
     });
-  }, { rootMargin: "-42% 0px -48% 0px" });
+  }, { rootMargin: "-40% 0px -48% 0px" });
   $$("[data-section]").forEach(s => io.observe(s));
 })();
 
 /* =========================================================
-   5. REVEAL ON SCROLL (guaranteed fallback + metrics counter)
+   5. CONTINUOUS SCROLL ANIMATIONS (Reveal, Masked Words,
+      Statement Scrub, 3D Fan Cards & Metric Counters)
    ========================================================= */
 (() => {
-  const reveals = $$(".reveal");
-  const revealCheck = () => {
-    const cutoff = window.innerHeight * 0.96;
+  // Split .rise-words headings into masked word spans (preserving <em>)
+  $$(".rise-words").forEach(el => {
+    const nodes = [...el.childNodes];
+    const frag = document.createDocumentFragment();
+    let idx = 0;
+    const addText = (txt, isEm = false) => {
+      txt.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(" "));
+          return;
+        }
+        const mask = document.createElement("span");
+        mask.className = "rise-mask";
+        const word = document.createElement(isEm ? "em" : "span");
+        word.className = "rise-word";
+        word.style.transitionDelay = (idx * 55) + "ms";
+        word.textContent = part;
+        mask.appendChild(word);
+        frag.appendChild(mask);
+        idx++;
+      });
+    };
+    nodes.forEach(n => {
+      if (n.nodeType === 3) addText(n.textContent, false);
+      else if (n.nodeName === "EM") addText(n.textContent, true);
+      else frag.appendChild(n.cloneNode(true));
+    });
+    el.textContent = "";
+    el.appendChild(frag);
+  });
+
+  // Split .stmt-scrub paragraph into word spans
+  const stmtEl = $(".stmt-scrub");
+  let stmtWords = [];
+  if (stmtEl) {
+    const text = stmtEl.textContent.trim();
+    stmtEl.innerHTML = text.split(/\s+/).map(w => `<span class="stmt-word">${w}</span>`).join(" ");
+    stmtWords = $$(".stmt-word", stmtEl);
+  }
+
+  // Add 3D perspective scroll-fan class to cards
+  const fanEls = $$(".who-card, .skill-card, .avoid-card, .project");
+  fanEls.forEach((el, i) => {
+    el.classList.add("rv-fan");
+    el.style.setProperty("--fx", i % 2 === 0 ? "-22px" : "22px");
+  });
+
+  const reveals = $$(".reveal, .rise-words");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    }
+  }), { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
+  reveals.forEach(el => io.observe(el));
+
+  const hero = $("#home");
+  const updateScrollFx = () => {
+    const vh = window.innerHeight;
+    const cutoff = vh * 0.96;
+
+    // Fallback check so nothing ever remains stuck invisible
     reveals.forEach(el => {
       if (!el.classList.contains("in") && el.getBoundingClientRect().top < cutoff) {
         el.classList.add("in");
       }
     });
+
+    // Subtle hero depth scale as you scroll away
+    if (hero) {
+      const h = hero.offsetHeight || vh;
+      const t = clamp(window.scrollY / h);
+      hero.style.transform = t > 0 ? `scale(${(1 - 0.045 * t).toFixed(4)})` : "";
+      hero.style.borderRadius = t > 0 ? `${(t * 28).toFixed(1)}px` : "";
+    }
+
+    // Continuous 3D fan progress (--q: 0 -> 1)
+    fanEls.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const q = smooth(clamp((vh * 0.96 - r.top) / (vh * 0.36)));
+      el.style.setProperty("--q", q.toFixed(3));
+    });
+
+    // Word-by-word illumination on About statement
+    if (stmtEl && stmtWords.length) {
+      const r = stmtEl.getBoundingClientRect();
+      const p = clamp((vh * 0.88 - r.top) / Math.max(160, vh * 0.45));
+      const litCount = Math.round(p * stmtWords.length);
+      stmtWords.forEach((w, idx) => w.classList.toggle("lit", idx <= litCount));
+    }
   };
 
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach(el => el.classList.add("in"));
-  } else {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { threshold: 0.06, rootMargin: "0px 0px -4% 0px" });
-    reveals.forEach(el => io.observe(el));
-    window.addEventListener("scroll", revealCheck, { passive: true });
-    window.addEventListener("load", revealCheck);
-    requestAnimationFrame(revealCheck);
-  }
+  window.addEventListener("scroll", updateScrollFx, { passive: true });
+  window.addEventListener("resize", updateScrollFx);
+  window.addEventListener("load", updateScrollFx);
+  requestAnimationFrame(updateScrollFx);
 
   // Animated studio metric counters
   const metricsBox = $("#metrics");
@@ -293,7 +481,6 @@ const intro = (() => {
     metricsDone = true;
     metricEls.forEach(el => {
       const target = +el.dataset.count, prefix = el.dataset.prefix || "", suffix = el.dataset.suffix || "";
-      if (reduceMotion) { el.textContent = prefix + target + suffix; return; }
       const start = performance.now(), dur = 1100;
       const tick = now => {
         const p = clamp((now - start) / dur), e = 1 - Math.pow(1 - p, 3);
@@ -304,12 +491,12 @@ const intro = (() => {
     });
   };
   if (metricsBox) {
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) runMetrics(); }, { threshold: 0.2 }).observe(metricsBox);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) runMetrics(); }, { threshold: 0.15 }).observe(metricsBox);
   }
 })();
 
 /* =========================================================
-   6. TECH STACK & STUDIO MARQUEE
+   6. TECH STACK & STUDIO PRICING MARQUEE
    ========================================================= */
 (() => {
   const fill = (el, list) => {
@@ -321,7 +508,7 @@ const intro = (() => {
   fill($("#marqueeB"), [...SKILLS].reverse());
 
   const track = $("#studioMarqueeTrack");
-  if (!track || reduceMotion) return;
+  if (!track) return;
   track.innerHTML += track.innerHTML;
   let mqX = 0, lastY = window.scrollY, lastT = performance.now();
   function tick(now) {
@@ -331,7 +518,7 @@ const intro = (() => {
     lastY = window.scrollY;
     const half = track.scrollWidth / 2;
     if (half > 0) {
-      mqX -= dt * (46 + clamp(vel * 2.5, 0, 180));
+      mqX -= dt * (52 + clamp(vel * 3, 0, 220));
       if (mqX <= -half) mqX += half;
       track.style.transform = `translate3d(${mqX.toFixed(1)}px, 0, 0)`;
     }
@@ -410,11 +597,11 @@ const intro = (() => {
     const S = [
       {
         name: "Websites", cls: "web",
-        bg: "#1b328a", ink: "#f6f2e9", pill: "rgba(9,16,52,.44)", on: "#f6f2e9", onfg: "#132263", cord: "rgba(246,242,233,.72)",
+        bg: "#0f2d5c", ink: "#eaf6ff", pill: "rgba(5,16,38,.48)", on: "#7dd3fc", onfg: "#05192e", cord: "rgba(186,230,253,.78)",
         hl: "Customers can't find you online?", cta: "Get a website", sel: "Business website (₹4,999)",
         sub: "Fast, intentional websites built to load instantly on mobile and turn visitors into direct inquiries.",
         chips: [{ label: "Landing page", price: "₹2,999", sel: "Landing page (₹2,999)" }, { label: "Business site", price: "₹4,999", sel: "Business website (₹4,999)" }, { label: "Maintenance", price: "₹999/mo", sel: "Website maintenance (₹999/month)" }],
-        bob: `<svg width="86" height="78" viewBox="0 0 92 84" aria-hidden="true">${ring("#f6f2e9")}<rect x="4" y="12" width="84" height="68" rx="8" fill="#f6f2e9"/><path d="M4 20a8 8 0 0 1 8-8h68a8 8 0 0 1 8 8v9H4z" fill="#c7d0f4"/><circle cx="15" cy="20.5" r="2.6" fill="#1b328a"/><circle cx="24" cy="20.5" r="2.6" fill="#1b328a"/><circle cx="33" cy="20.5" r="2.6" fill="#1b328a"/><rect x="14" y="38" width="42" height="7" rx="3.5" fill="#1b328a"/><rect x="14" y="51" width="64" height="4.5" rx="2.2" fill="#1b328a" opacity=".42"/></svg>`
+        bob: `<svg width="86" height="78" viewBox="0 0 92 84" aria-hidden="true">${ring("#bae6fd")}<rect x="4" y="12" width="84" height="68" rx="8" fill="#eaf6ff"/><path d="M4 20a8 8 0 0 1 8-8h68a8 8 0 0 1 8 8v9H4z" fill="#7dd3fc"/><circle cx="15" cy="20.5" r="2.6" fill="#0f2d5c"/><circle cx="24" cy="20.5" r="2.6" fill="#0f2d5c"/><circle cx="33" cy="20.5" r="2.6" fill="#0f2d5c"/><rect x="14" y="38" width="42" height="7" rx="3.5" fill="#0f2d5c"/><rect x="14" y="51" width="64" height="4.5" rx="2.2" fill="#0f2d5c" opacity=".42"/></svg>`
       },
       {
         name: "Small apps", cls: "app",
@@ -426,11 +613,11 @@ const intro = (() => {
       },
       {
         name: "AI prototypes", cls: "ai",
-        bg: "#16423c", ink: "#e8f5f1", pill: "rgba(7,24,21,.44)", on: "#e2b86b", onfg: "#0e2622", cord: "rgba(232,245,241,.68)",
+        bg: "#134e4a", ink: "#e6fffa", pill: "rgba(7,24,21,.44)", on: "#7dd3fc", onfg: "#072220", cord: "rgba(230,255,250,.72)",
         hl: "Answering the same questions daily?", cta: "Build a prototype", sel: "AI chatbot prototype (₹3,999)",
         sub: "Practical AI chatbot prototypes trained on your business details that greet visitors and capture leads.",
         chips: [{ label: "AI chatbot prototype", price: "₹3,999", sel: "AI chatbot prototype (₹3,999)" }],
-        bob: `<svg width="84" height="94" viewBox="0 0 90 100" aria-hidden="true"><circle cx="45" cy="5" r="4.5" fill="none" stroke="#e8f5f1" stroke-width="2"/><circle cx="45" cy="55" r="34" fill="none" stroke="#e2b86b" stroke-width="13" stroke-dasharray="9 8.8"/><circle cx="45" cy="55" r="30" fill="#e8f5f1"/><circle cx="45" cy="55" r="12" fill="#16423c"/><circle cx="45" cy="55" r="4" fill="#e2b86b"/></svg>`
+        bob: `<svg width="84" height="94" viewBox="0 0 90 100" aria-hidden="true"><circle cx="45" cy="5" r="4.5" fill="none" stroke="#e6fffa" stroke-width="2"/><circle cx="45" cy="55" r="34" fill="none" stroke="#7dd3fc" stroke-width="13" stroke-dasharray="9 8.8"/><circle cx="45" cy="55" r="30" fill="#e6fffa"/><circle cx="45" cy="55" r="12" fill="#134e4a"/><circle cx="45" cy="55" r="4" fill="#7dd3fc"/></svg>`
       },
       {
         name: "Design & docs", cls: "des",
@@ -438,7 +625,7 @@ const intro = (() => {
         hl: "Strong business, forgettable slides?", cta: "Upgrade your look", sel: "PPT design (₹799)",
         sub: "Pitch-ready PPT decks, cohesive 10-post social packs, and crystal-clear technical documentation.",
         chips: [{ label: "PPT design", price: "₹799", sel: "PPT design (₹799)" }, { label: "10 social designs", price: "₹999", sel: "10 social media designs (₹999)" }, { label: "Tech docs", price: "₹999", sel: "Technical documentation (₹999)" }],
-        bob: `<svg width="66" height="104" viewBox="0 0 70 112" aria-hidden="true"><circle cx="35" cy="5" r="4.5" fill="none" stroke="#141d4b" stroke-width="2"/><rect x="3" y="12" width="64" height="98" rx="6" fill="#fcf5e3"/><rect x="9" y="18" width="52" height="26" fill="#141d4b"/><rect x="9" y="46" width="52" height="26" fill="#c84b28"/><rect x="9" y="74" width="52" height="14" fill="#16423c"/></svg>`
+        bob: `<svg width="66" height="104" viewBox="0 0 70 112" aria-hidden="true"><circle cx="35" cy="5" r="4.5" fill="none" stroke="#141d4b" stroke-width="2"/><rect x="3" y="12" width="64" height="98" rx="6" fill="#fcf5e3"/><rect x="9" y="18" width="52" height="26" fill="#141d4b"/><rect x="9" y="46" width="52" height="26" fill="#c84b28"/><rect x="9" y="74" width="52" height="14" fill="#134e4a"/></svg>`
       }
     ];
     const vars = s => `--sbg:${s.bg};--sink:${s.ink};--spill:${s.pill};--son:${s.on};--sonfg:${s.onfg};--scord:${s.cord}`;
@@ -465,18 +652,19 @@ const intro = (() => {
 
     const scenes = $$(".p-scene", stage), cords = scenes.map(s => $(".p-cord", s));
     const TAU = Math.tan(12 * Math.PI / 180);
-    let W = 0, H = 0, Px = 0, Py = 0, L = 0, alpha = 0.25, M = 0;
+    let W = 0, H = 0, Px = 0, Py = 0, L = 0, alpha = 0.28, M = 0;
     let cur = 0, phase = "idle", tgt = null, front = null, pending = null;
-    let th = -0.05, om = 0.14, T = 0, tPull = 0, th0 = 0, pEff = 0, pf = 0;
-    let hover = false, visible = false, lastChange = performance.now(), last = performance.now();
+    let th = -0.06, om = 0.18, T = 0, tPull = 0, th0 = 0, pEff = 0, pf = 0;
+    let hover = false, visible = true, lastChange = performance.now(), last = performance.now();
 
     const sync = () => scenes.forEach((s, i) => { s.inert = !(s.classList.contains("is-cur") && i === cur); });
     const measure = () => {
       W = stage.clientWidth; H = stage.clientHeight;
       if (!W || !H) return;
-      Px = W * 0.78; Py = -1.1 * H;
-      L = (1.1 + (W < 640 ? .36 : .48)) * H;
-      alpha = Math.asin(clamp(0.45 * W / L, 0.08, 0.55));
+      Px = W < 640 ? W * 0.5 : W * 0.80;
+      Py = -1.15 * H;
+      L = (1.15 + (W < 640 ? .32 : .42)) * H;
+      alpha = Math.asin(clamp(0.46 * W / L, 0.12, 0.55));
       M = H / 2 * TAU + 30;
       cords.forEach(c => { c.style.left = Px + "px"; c.style.top = Py + "px"; c.style.height = L + "px"; });
     };
@@ -488,7 +676,6 @@ const intro = (() => {
       if (j === cur && phase === "idle") return;
       if (phase !== "idle") { pending = j; return; }
       lastChange = performance.now();
-      if (reduceMotion) { scenes[cur].classList.remove("is-cur"); cur = j; scenes[cur].classList.add("is-cur"); sync(); return; }
       tgt = j; front = scenes[j];
       front.style.clipPath = "polygon(0 0,0 0,0 0)";
       front.classList.add("is-front");
@@ -503,7 +690,7 @@ const intro = (() => {
     const tick = now => {
       requestAnimationFrame(tick);
       const dt = Math.min(0.033, (now - last) / 1000); last = now;
-      if (!visible || document.hidden || reduceMotion) return;
+      if (!visible || document.hidden) return;
       if (phase === "pull") {
         const k = Math.min(1, (now - tPull) / 520);
         const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -511,7 +698,7 @@ const intro = (() => {
         if (k >= 1) phase = "swing";
       } else {
         const n = Math.ceil(dt / 0.008), h = dt / n;
-        for (let i = 0; i < n; i++) { om += (-4.2 * Math.sin(th) - 0.26 * om + 0.085 * Math.cos(Math.sqrt(4.2) * T)) * h; th += om * h; T += h; }
+        for (let i = 0; i < n; i++) { om += (-4.2 * Math.sin(th) - 0.24 * om + 0.095 * Math.cos(Math.sqrt(4.2) * T)) * h; th += om * h; T += h; }
         if (phase === "swing") {
           const p = clamp((th + alpha) / (1.72 * alpha));
           pEff = Math.max(pEff, p);
@@ -521,13 +708,16 @@ const intro = (() => {
         }
       }
       cords.forEach(c => (c.style.transform = `rotate(${-th}rad)`));
-      if (phase === "idle" && !hover && now - lastChange > 6500) goTo((cur + 1) % S.length);
+      if (phase === "idle" && !hover && now - lastChange > 5200) goTo((cur + 1) % S.length);
     };
 
     stage.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) goTo(+b.dataset.go); });
     stage.addEventListener("pointerenter", () => (hover = true));
     stage.addEventListener("pointerleave", () => { hover = false; lastChange = performance.now(); });
-    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(stage);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) lastChange = performance.now() - 2500;
+    }, { rootMargin: "200px 0px" }).observe(stage);
     window.addEventListener("resize", measure);
     measure(); sync();
     requestAnimationFrame(tick);
@@ -545,7 +735,7 @@ const intro = (() => {
 
   if (pricingGrid) {
     pricingGrid.innerHTML = SERVICES.map((sv, idx) => `
-      <article class="p-card reveal in" data-cat="${sv.cat}">
+      <article class="p-card rv-fan" data-cat="${sv.cat}" style="--fx:${idx % 2 === 0 ? "-14px" : "14px"}">
         <div>
           <div class="p-top">
             <span class="p-idx">${String(idx + 1).padStart(2, "0")}</span>
@@ -566,6 +756,19 @@ const intro = (() => {
       </article>`).join("");
 
     const pCards = $$(".p-card", pricingGrid);
+    const updatePricingScroll = () => {
+      const vh = window.innerHeight;
+      pCards.forEach(card => {
+        if (card.classList.contains("is-hidden")) return;
+        const r = card.getBoundingClientRect();
+        const q = smooth(clamp((vh * 0.96 - r.top) / (vh * 0.34)));
+        card.style.setProperty("--q", q.toFixed(3));
+      });
+    };
+    window.addEventListener("scroll", updatePricingScroll, { passive: true });
+    window.addEventListener("load", updatePricingScroll);
+    requestAnimationFrame(updatePricingScroll);
+
     pCards.forEach(card => {
       card.addEventListener("pointermove", e => {
         const r = card.getBoundingClientRect();
@@ -588,6 +791,7 @@ const intro = (() => {
           void card.offsetWidth;
           card.style.animationDelay = (visIdx * 40) + "ms";
           card.classList.add("is-entering");
+          card.style.setProperty("--q", "1");
           visIdx++;
         }
       });
@@ -616,6 +820,7 @@ const intro = (() => {
           void card.offsetWidth;
           card.style.animationDelay = (vis * 45) + "ms";
           card.classList.add("is-entering");
+          card.style.setProperty("--q", "1");
           vis++;
         }
       });
@@ -774,13 +979,13 @@ const intro = (() => {
   }
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#f4f4f4";
+    ctx.fillStyle = "#d8f0ff";
     const rad = Math.max(1, cell * .1);
     for (const b of bricks) {
       if (!b.alive) continue;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.s, b.s, rad) : ctx.rect(b.x, b.y, b.s, b.s); ctx.fill();
     }
-    ctx.fillStyle = "#e8e4da";
+    ctx.fillStyle = "#7dd3fc";
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 5) : ctx.rect(paddle.x, paddle.y, paddle.w, paddle.h); ctx.fill();
     ctx.fillStyle = "#fff";
     ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, 6.2832); ctx.fill();
@@ -832,7 +1037,6 @@ const intro = (() => {
     li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activateStep(i); } });
   });
 
-  // Readiness SVG ring
   const readinessBox = $("#readinessBox");
   if (readinessBox) {
     const boxes = $$("input[type='checkbox']", readinessBox);
@@ -854,7 +1058,6 @@ const intro = (() => {
     updateReadiness();
   }
 
-  // FAQ Accordion
   $$(".faq-item").forEach(item => {
     const qBtn = $(".faq-q", item);
     qBtn?.addEventListener("click", () => {
@@ -867,7 +1070,6 @@ const intro = (() => {
     });
   });
 
-  // Process spine & desktop scroll thread pendulum
   const hiw = $("#how-i-work"), spine = $("#hiwSpineFill"), thread = $("#thread");
   let lastY = window.scrollY, ang = 0, angv = 0, lastT = performance.now();
   function scrollFx(now) {
@@ -883,12 +1085,12 @@ const intro = (() => {
       spine.style.setProperty("--sp", sp.toFixed(3));
     }
 
-    if (thread && !reduceMotion) {
+    if (thread) {
       const total = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const prog = clamp(y / total);
       thread.style.setProperty("--p", prog.toFixed(4));
       thread.style.setProperty("--y", (prog * (window.innerHeight - 48)).toFixed(1) + "px");
-      thread.style.setProperty("--to", y > window.innerHeight * 0.55 ? "1" : "0");
+      thread.style.setProperty("--to", y > window.innerHeight * 0.35 ? "1" : "0");
       const target = Math.sin(y / 150) * clamp(Math.abs(v) / 9) * 0.6;
       angv += (-60 * (ang - target) - 7 * angv) * dt;
       ang += angv * dt;
@@ -954,7 +1156,7 @@ const intro = (() => {
     qChips.forEach(c => c.classList.toggle("is-picked", sel && c.dataset.pick === sel.value));
     compose();
     if (scroll && form) {
-      $("#contact")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      $("#contact")?.scrollIntoView({ behavior: "smooth" });
       form.classList.remove("is-highlighted");
       void form.offsetWidth;
       form.classList.add("is-highlighted");
