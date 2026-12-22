@@ -36,7 +36,7 @@
       <a href="#service" data-spy="service">Service</a>
       <a href="#project" data-spy="project">Project</a>
       <a href="#experience" data-spy="experience">Experience</a>
-      <a href="build-for-you.html">Build for you</a>
+      <a href="#build-for-you" data-spy="build-for-you">Build for you</a>
       <a href="#contact" data-spy="contact">Contact</a>
     </nav>
   </header>
@@ -51,6 +51,14 @@
         <div class="hero-meta">
           <p class="hero-role">AI &amp; Full-Stack <em>Developer</em></p>
           <a class="pill pill-ghost" href="#contact"><span class="x">×</span> Contact</a>
+        </div>
+        <div class="hero-service">
+          <p class="hero-quote">“Great work doesn’t shout for attention — it solves real problems, feels effortless, and earns your customers’ trust.”</p>
+          <a class="pill pill-service" href="https://developer-sigma-sooty.vercel.app/index.html" target="_blank" rel="noopener">
+            <span class="svc-dot" aria-hidden="true"></span>
+            Visit Service App
+            <span class="svc-ar" aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
       <div class="scroll-hint" aria-hidden="true"><span></span></div>
@@ -275,6 +283,344 @@
       <p class="play-help">Move your mouse / finger to steer the paddle · Space to launch</p>
     </section>
 
+    <!-- ============ BUILD FOR YOU (embedded scroll showcase) ============ -->
+    <section class="bfy-showcase-band" id="build-for-you" data-section="build-for-you" aria-label="Build for you showcase">
+      <div class="build-bg-scope" aria-hidden="true">
+        <div class="build-bg">
+          <div class="build-aurora"></div>
+          <div class="build-grid-bg"></div>
+          <canvas id="buildCanvas"></canvas>
+          <div class="build-vignette"></div>
+        </div>
+      </div>
+
+      <div class="build-main">
+        <header class="bfy-band-head bfy-anim" style="--d:0ms">
+          <div>
+            <p class="label">Build for you · Products &amp; Apps</p>
+            <h2 class="sel">BUILT <em>for you</em></h2>
+          </div>
+          <div class="bfy-band-sub">
+            <p>Websites and Android apps ready to explore — preview each live product below or download the APK directly.</p>
+            <a class="pill pill-ghost" href="build-for-you.html">Open full page ↗</a>
+          </div>
+        </header>
+
+        <!-- Section 01: Locubby -->
+        <section class="bfy-section" id="section-locubby" aria-labelledby="locubbyTitle">
+          <div class="bfy-grid">
+            <div class="bfy-info">
+              <div class="bfy-eyebrow bfy-anim" style="--d:40ms">
+                <span class="bfy-num">01</span>
+                <span class="bfy-sep">/</span>
+                <span class="bfy-live"><i></i> Live Website</span>
+              </div>
+
+              <h3 class="bfy-title chrome bfy-anim" id="locubbyTitle" style="--d:120ms">
+                LOCUBBY<br><em>Know where you put it.</em>
+              </h3>
+
+              <p class="bfy-desc bfy-anim" style="--d:200ms">
+                A smart home-inventory and expiry-tracking website that remembers exactly where your everyday essentials are kept — from your passport and medicines to groceries — and alerts you before they expire.
+              </p>
+
+              <ul class="bfy-features bfy-anim" style="--d:280ms">
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Nested Storage Paths</strong>
+                    <span>Organize items across rooms, shelves, drawers, and boxes — move a box once and everything inside moves with it.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Smart Expiry Countdowns</strong>
+                    <span>Starts with a 5-day default alert and lets you schedule custom day reminders so no deadline slips by.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Instant Search &amp; 12 Categories</strong>
+                    <span>Search by name, room, box, or tag to pull up the exact location path and days remaining.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="bfy-meta bfy-anim" style="--d:350ms">
+                <span class="bfy-tag">Interactive 3D Hero</span>
+                <span class="bfy-tag">Inventory &amp; Reminders</span>
+              </div>
+            </div>
+
+            <div class="bfy-media bfy-anim" style="--d:180ms">
+              <div class="bfy-glow" aria-hidden="true"></div>
+              <div class="bfy-frame" id="locubbyFrame">
+                <div class="bfy-frame-bar">
+                  <div class="bfy-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="bfy-url">locubby.vercel.app</span>
+                  <span class="bfy-badge">LIVE</span>
+                </div>
+                <div class="bfy-shot">
+                  <img src="assets/locubby-preview.png" alt="Locubby website landing page preview showing 'Know where you put it.' alongside a 3D papers box containing a passport, laptop, syrup bottle, and milk carton.">
+                  <div class="bfy-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bfy-cta-wrap bfy-anim" style="--d:430ms">
+            <a class="visit-btn" href="https://locubby.vercel.app/" aria-label="Visit Locubby website">
+              <span class="visit-ring" aria-hidden="true"></span>
+              <span class="visit-bg" aria-hidden="true"></span>
+              <span class="visit-label">Visit <span class="visit-arrow" aria-hidden="true">↗</span></span>
+            </a>
+            <a class="apk-btn" href="downloads/locubby-v1.2.0.apk" download="locubby-v1.2.0.apk" aria-label="Download Locubby APK">
+              <span class="apk-bg" aria-hidden="true"></span>
+              <span class="apk-label">
+                <svg class="apk-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                Download APK
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section 02: ChitthiSaathi -->
+        <section class="bfy-section" id="section-chitthisaathi" aria-labelledby="chitthiTitle">
+          <div class="bfy-grid">
+            <div class="bfy-info">
+              <div class="bfy-eyebrow bfy-anim" style="--d:40ms">
+                <span class="bfy-num">02</span>
+                <span class="bfy-sep">/</span>
+                <span class="bfy-live"><i></i> Live Website</span>
+              </div>
+
+              <h3 class="bfy-title chrome bfy-anim" id="chitthiTitle" style="--d:120ms">
+                CHITTHISAATHI<br><em>Got a letter? Know what to do.</em>
+              </h3>
+
+              <p class="bfy-desc bfy-anim" style="--d:200ms">
+                A multilingual letter and message companion that translates documents into your chosen language, explains complex wording simply, reads it aloud, and reminds you before the last date.
+              </p>
+
+              <ul class="bfy-features bfy-anim" style="--d:280ms">
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Photo, Share &amp; Paste Input</strong>
+                    <span>Photograph a paper letter, share a message, or paste text in Hindi or English — blurry photos prompt a retake instead of guessing.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Three Simple Answers &amp; Proof</strong>
+                    <span>Reveals what the letter is, what action is needed, and by when — with amounts, dates, and penalties highlighted on the original.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Hindi Voice &amp; Early Reminders</strong>
+                    <span>Speaks the explanation aloud for easy reading and saves due dates to remind you two days before the deadline.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="bfy-meta bfy-anim" style="--d:350ms">
+                <span class="bfy-tag">Multilingual OCR &amp; Voice</span>
+                <span class="bfy-tag">Letter Simplifier</span>
+              </div>
+            </div>
+
+            <div class="bfy-media bfy-anim" style="--d:180ms">
+              <div class="bfy-glow" aria-hidden="true"></div>
+              <div class="bfy-frame" id="chitthiFrame">
+                <div class="bfy-frame-bar">
+                  <div class="bfy-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="bfy-url">chitthisaathi.vercel.app</span>
+                  <span class="bfy-badge">LIVE</span>
+                </div>
+                <div class="bfy-shot">
+                  <img src="assets/chitthisaathi-preview.png" alt="ChitthiSaathi website landing page preview showing 'Got a letter? Know what to do.' alongside an open blue envelope with a Hindi letter.">
+                  <div class="bfy-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bfy-cta-wrap bfy-anim" style="--d:430ms">
+            <a class="visit-btn" href="https://chitthisaathi.vercel.app/" aria-label="Visit ChitthiSaathi website">
+              <span class="visit-ring" aria-hidden="true"></span>
+              <span class="visit-bg" aria-hidden="true"></span>
+              <span class="visit-label">Visit <span class="visit-arrow" aria-hidden="true">↗</span></span>
+            </a>
+            <a class="apk-btn" href="downloads/ChitthiSaathi.apk" download="ChitthiSaathi.apk" aria-label="Download ChitthiSaathi APK">
+              <span class="apk-bg" aria-hidden="true"></span>
+              <span class="apk-label">
+                <svg class="apk-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                Download APK
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section 03: Weft -->
+        <section class="bfy-section" id="section-weft" aria-labelledby="weftTitle">
+          <div class="bfy-grid">
+            <div class="bfy-info">
+              <div class="bfy-eyebrow bfy-anim" style="--d:40ms">
+                <span class="bfy-num">03</span>
+                <span class="bfy-sep">/</span>
+                <span class="bfy-live"><i></i> Live Website</span>
+              </div>
+
+              <h3 class="bfy-title chrome bfy-anim" id="weftTitle" style="--d:120ms">
+                WEFT<br><em>Two phones. No signal. One truth.</em>
+              </h3>
+
+              <p class="bfy-desc bfy-anim" style="--d:200ms">
+                An offline-first sync and conflict-resolution website that keeps lists and notes working when the signal drops — merging edits across devices into the exact same state once they reconnect.
+              </p>
+
+              <ul class="bfy-features bfy-anim" style="--d:280ms">
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Local-First Offline Edits</strong>
+                    <span>Saves edits immediately on the device without waiting for internet and batches outbox updates with unique edit IDs.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Clock-Independent Stamps</strong>
+                    <span>Tracks causal order instead of relying on raw phone clocks, keeping edits intact even when device clocks are behind.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Interactive Merge Sandbox</strong>
+                    <span>Toggle airplane mode on two simulated phones, create real conflicts, and inspect deterministic merge rules live in the browser.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="bfy-meta bfy-anim" style="--d:350ms">
+                <span class="bfy-tag">Offline-First Sync</span>
+                <span class="bfy-tag">Interactive Merge Demo</span>
+              </div>
+            </div>
+
+            <div class="bfy-media bfy-anim" style="--d:180ms">
+              <div class="bfy-glow" aria-hidden="true"></div>
+              <div class="bfy-frame" id="weftFrame">
+                <div class="bfy-frame-bar">
+                  <div class="bfy-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="bfy-url">weft-tau-lime.vercel.app</span>
+                  <span class="bfy-badge">LIVE</span>
+                </div>
+                <div class="bfy-shot">
+                  <img src="assets/weft-preview.png" alt="Weft website landing page preview showing 'Two phones. No signal. One truth.' above a live sync cycle status table.">
+                  <div class="bfy-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bfy-cta-wrap bfy-anim" style="--d:430ms">
+            <a class="visit-btn" href="https://weft-tau-lime.vercel.app/" aria-label="Visit Weft website">
+              <span class="visit-ring" aria-hidden="true"></span>
+              <span class="visit-bg" aria-hidden="true"></span>
+              <span class="visit-label">Visit <span class="visit-arrow" aria-hidden="true">↗</span></span>
+            </a>
+            <a class="apk-btn" href="downloads/Weft.apk" download="Weft.apk" aria-label="Download Weft APK">
+              <span class="apk-bg" aria-hidden="true"></span>
+              <span class="apk-label">
+                <svg class="apk-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                Download APK
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section 04: Handover -->
+        <section class="bfy-section" id="section-handover" aria-labelledby="handoverTitle">
+          <div class="bfy-grid">
+            <div class="bfy-info">
+              <div class="bfy-eyebrow bfy-anim" style="--d:40ms">
+                <span class="bfy-num">04</span>
+                <span class="bfy-sep">/</span>
+                <span class="bfy-live"><i></i> Live Website</span>
+              </div>
+
+              <h3 class="bfy-title chrome bfy-anim" id="handoverTitle" style="--d:120ms">
+                HANDOVER<br><em>Prove how you left it.</em>
+              </h3>
+
+              <p class="bfy-desc bfy-anim" style="--d:200ms">
+                A rental deposit proof website that records the condition of your rented room on day one with sealed, timestamped photos — giving you a clear move-in and move-out comparison so existing wear is never blamed on you.
+              </p>
+
+              <ul class="bfy-features bfy-anim" style="--d:280ms">
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Guided Walk &amp; In-App Photos</strong>
+                    <span>Walks through every wall, window, tap, and lock, capturing live photos inside the app and flagging imported gallery pictures separately.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Hash-Chained Sealed Records</strong>
+                    <span>Pairs device and server clocks with chained photo fingerprints so editing a single image later visibly breaks the record.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="bfy-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>Move-In / Move-Out Comparison</strong>
+                    <span>Aligns the same room spot across both dates with a side-by-side slider highlighting new marks versus pre-existing wear.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="bfy-meta bfy-anim" style="--d:350ms">
+                <span class="bfy-tag">Rental Deposit Proof</span>
+                <span class="bfy-tag">Tamper-Evident Records</span>
+              </div>
+            </div>
+
+            <div class="bfy-media bfy-anim" style="--d:180ms">
+              <div class="bfy-glow" aria-hidden="true"></div>
+              <div class="bfy-frame" id="handoverFrame">
+                <div class="bfy-frame-bar">
+                  <div class="bfy-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="bfy-url">handover-lime.vercel.app</span>
+                  <span class="bfy-badge">LIVE</span>
+                </div>
+                <div class="bfy-shot">
+                  <img src="assets/handover-preview.png" alt="Handover website landing page preview showing 'Prove how you left it.' above an annotated room wall inspection diagram.">
+                  <div class="bfy-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bfy-cta-wrap bfy-anim" style="--d:430ms">
+            <a class="visit-btn" href="https://handover-lime.vercel.app/" aria-label="Visit Handover website">
+              <span class="visit-ring" aria-hidden="true"></span>
+              <span class="visit-bg" aria-hidden="true"></span>
+              <span class="visit-label">Visit <span class="visit-arrow" aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact" data-section="contact">
       <div class="marble" aria-hidden="true">
@@ -318,7 +664,7 @@
 
       <footer class="footer">
         <p>© <span id="year">2026</span> Tuhin Mandal. All rights reserved.</p>
-        <nav><a href="#home">Home</a><a href="#about">About</a><a href="#service">Services</a><a href="#project">Projects</a><a href="build-for-you.html">Build for you</a></nav>
+        <nav><a href="#home">Home</a><a href="#about">About</a><a href="#service">Services</a><a href="#project">Projects</a><a href="#build-for-you">Build for you</a></nav>
       </footer>
     </section>
   </main>
@@ -327,5 +673,6 @@
 
   <script src="js/portrait-data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/build-for-you.js"></script>
 </body>
 </html>
