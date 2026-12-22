@@ -140,9 +140,9 @@
         if (isWarm) {
           ctx.strokeStyle = `rgba(214, 205, 185, ${depthAlpha.toFixed(3)})`;
         } else if (isIce) {
-          ctx.strokeStyle = `rgba(125, 211, 252, ${depthAlpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(depthAlpha * 0.9).toFixed(3)})`;
         } else {
-          ctx.strokeStyle = `rgba(224, 242, 254, ${(depthAlpha * 0.72).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(210, 210, 218, ${(depthAlpha * 0.72).toFixed(3)})`;
         }
         ctx.lineWidth = isIce ? 1.2 : 0.9;
         ctx.stroke();
@@ -192,7 +192,7 @@
           if (d2 < linkDist2) {
             const alpha = (1 - Math.sqrt(d2) / linkDist) * 0.21;
             ctx.strokeStyle = (a.ice || b.ice)
-              ? `rgba(125, 211, 252, ${alpha.toFixed(3)})`
+              ? `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`
               : `rgba(214, 205, 185, ${(alpha * 0.82).toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -207,7 +207,7 @@
           const d2 = dx * dx + dy * dy;
           if (d2 < 175 * 175) {
             const alpha = (1 - Math.sqrt(d2) / 175) * 0.32;
-            ctx.strokeStyle = `rgba(186, 230, 253, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -218,8 +218,8 @@
 
       for (const n of nodes) {
         const twinkle = 0.45 + 0.48 * Math.sin(t * 1.7 + n.phase);
-        let fill = `rgba(224, 242, 254, ${(twinkle * 0.85).toFixed(3)})`;
-        if (n.ice) fill = `rgba(125, 211, 252, ${twinkle.toFixed(3)})`;
+        let fill = `rgba(237, 237, 238, ${(twinkle * 0.82).toFixed(3)})`;
+        if (n.ice) fill = `rgba(255, 255, 255, ${(twinkle * 0.92).toFixed(3)})`;
         else if (n.warm) fill = `rgba(214, 205, 185, ${twinkle.toFixed(3)})`;
 
         ctx.fillStyle = fill;
@@ -237,7 +237,7 @@
         }
 
         if (n.ice && twinkle > 0.78) {
-          ctx.strokeStyle = `rgba(125, 211, 252, ${((twinkle - 0.78) * 1.3).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${((twinkle - 0.78) * 1.1).toFixed(3)})`;
           ctx.lineWidth = 0.85;
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r * 3.5, 0, Math.PI * 2);
@@ -257,7 +257,7 @@
           continue;
         }
 
-        ctx.strokeStyle = `rgba(125, 211, 252, ${p.alpha.toFixed(3)})`;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${p.alpha.toFixed(3)})`;
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -276,9 +276,9 @@
     function drawCursorGlow() {
       if (!pointer.active) return;
       const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 175);
-      g.addColorStop(0, "rgba(56, 189, 248, 0.12)");
-      g.addColorStop(0.5, "rgba(186, 230, 253, 0.04)");
-      g.addColorStop(1, "rgba(5, 7, 10, 0)");
+      g.addColorStop(0, "rgba(255, 255, 255, 0.08)");
+      g.addColorStop(0.5, "rgba(214, 205, 185, 0.035)");
+      g.addColorStop(1, "rgba(5, 5, 6, 0)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(pointer.x, pointer.y, 175, 0, Math.PI * 2);

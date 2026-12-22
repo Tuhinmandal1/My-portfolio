@@ -277,16 +277,16 @@ const intro = (() => {
 
     ctx.clearRect(0, 0, W, H);
 
-    // Subtle icy aurora radial glow following pointer gently
+    // Subtle white studio aura following pointer gently
     const gx = mx * W, gy = my * H;
     const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.min(W, H) * 0.42);
-    g.addColorStop(0, "rgba(56, 189, 248, 0.065)");
-    g.addColorStop(0.55, "rgba(186, 230, 253, 0.02)");
-    g.addColorStop(1, "rgba(5, 7, 10, 0)");
+    g.addColorStop(0, "rgba(255, 255, 255, 0.05)");
+    g.addColorStop(0.55, "rgba(255, 255, 255, 0.015)");
+    g.addColorStop(1, "rgba(5, 5, 6, 0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
-    // Flowing glacial ribbon wave tied to scroll
+    // Flowing monochrome wave ribbon tied to scroll
     ctx.lineWidth = 1;
     for (let r = 0; r < 2; r++) {
       ctx.beginPath();
@@ -296,11 +296,11 @@ const intro = (() => {
         if (x === 0) ctx.moveTo(x, wy);
         else ctx.lineTo(x, wy);
       }
-      ctx.strokeStyle = r === 0 ? "rgba(125, 211, 252, 0.06)" : "rgba(214, 205, 185, 0.04)";
+      ctx.strokeStyle = r === 0 ? "rgba(255, 255, 255, 0.05)" : "rgba(214, 205, 185, 0.035)";
       ctx.stroke();
     }
 
-    // Drifting frost motes
+    // Drifting white motes
     for (const m of motes) {
       m.x += m.vx + Math.sin(t + m.ph) * 0.12;
       m.y += m.vy - dy * 0.25;
@@ -309,10 +309,8 @@ const intro = (() => {
       if (m.x < -12) m.x = W + 12;
       if (m.x > W + 12) m.x = -12;
 
-      const alpha = 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.8 + m.ph));
-      ctx.fillStyle = m.ice
-        ? `rgba(125, 211, 252, ${alpha.toFixed(3)})`
-        : `rgba(224, 242, 254, ${(alpha * 0.75).toFixed(3)})`;
+      const alpha = 0.20 + 0.34 * (0.5 + 0.5 * Math.sin(t * 1.8 + m.ph));
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
       ctx.fill();
@@ -594,11 +592,11 @@ const intro = (() => {
     const S = [
       {
         name: "Websites", cls: "web",
-        bg: "#0f2d5c", ink: "#eaf6ff", pill: "rgba(5,16,38,.48)", on: "#7dd3fc", onfg: "#05192e", cord: "rgba(186,230,253,.78)",
+        bg: "#141418", ink: "#f5f5f5", pill: "rgba(255,255,255,.12)", on: "#ffffff", onfg: "#09090b", cord: "rgba(255,255,255,.72)",
         hl: "Customers can't find you online?", cta: "Get a website", sel: "Business website (₹4,999)",
         sub: "Fast, intentional websites built to load instantly on mobile and turn visitors into direct inquiries.",
         chips: [{ label: "Landing page", price: "₹2,999", sel: "Landing page (₹2,999)" }, { label: "Business site", price: "₹4,999", sel: "Business website (₹4,999)" }, { label: "Maintenance", price: "₹999/mo", sel: "Website maintenance (₹999/month)" }],
-        bob: `<svg width="86" height="78" viewBox="0 0 92 84" aria-hidden="true">${ring("#bae6fd")}<rect x="4" y="12" width="84" height="68" rx="8" fill="#eaf6ff"/><path d="M4 20a8 8 0 0 1 8-8h68a8 8 0 0 1 8 8v9H4z" fill="#7dd3fc"/><circle cx="15" cy="20.5" r="2.6" fill="#0f2d5c"/><circle cx="24" cy="20.5" r="2.6" fill="#0f2d5c"/><circle cx="33" cy="20.5" r="2.6" fill="#0f2d5c"/><rect x="14" y="38" width="42" height="7" rx="3.5" fill="#0f2d5c"/><rect x="14" y="51" width="64" height="4.5" rx="2.2" fill="#0f2d5c" opacity=".42"/></svg>`
+        bob: `<svg width="86" height="78" viewBox="0 0 92 84" aria-hidden="true">${ring("#ffffff")}<rect x="4" y="12" width="84" height="68" rx="8" fill="#ffffff"/><path d="M4 20a8 8 0 0 1 8-8h68a8 8 0 0 1 8 8v9H4z" fill="#d4d4d8"/><circle cx="15" cy="20.5" r="2.6" fill="#141418"/><circle cx="24" cy="20.5" r="2.6" fill="#141418"/><circle cx="33" cy="20.5" r="2.6" fill="#141418"/><rect x="14" y="38" width="42" height="7" rx="3.5" fill="#141418"/><rect x="14" y="51" width="64" height="4.5" rx="2.2" fill="#141418" opacity=".42"/></svg>`
       },
       {
         name: "Small apps", cls: "app",
@@ -610,11 +608,11 @@ const intro = (() => {
       },
       {
         name: "AI prototypes", cls: "ai",
-        bg: "#134e4a", ink: "#e6fffa", pill: "rgba(7,24,21,.44)", on: "#7dd3fc", onfg: "#072220", cord: "rgba(230,255,250,.72)",
+        bg: "#16423c", ink: "#e8f5f1", pill: "rgba(7,24,21,.44)", on: "#e2b86b", onfg: "#0e2622", cord: "rgba(232,245,241,.68)",
         hl: "Answering the same questions daily?", cta: "Build a prototype", sel: "AI chatbot prototype (₹3,999)",
         sub: "Practical AI chatbot prototypes trained on your business details that greet visitors and capture leads.",
         chips: [{ label: "AI chatbot prototype", price: "₹3,999", sel: "AI chatbot prototype (₹3,999)" }],
-        bob: `<svg width="84" height="94" viewBox="0 0 90 100" aria-hidden="true"><circle cx="45" cy="5" r="4.5" fill="none" stroke="#e6fffa" stroke-width="2"/><circle cx="45" cy="55" r="34" fill="none" stroke="#7dd3fc" stroke-width="13" stroke-dasharray="9 8.8"/><circle cx="45" cy="55" r="30" fill="#e6fffa"/><circle cx="45" cy="55" r="12" fill="#134e4a"/><circle cx="45" cy="55" r="4" fill="#7dd3fc"/></svg>`
+        bob: `<svg width="84" height="94" viewBox="0 0 90 100" aria-hidden="true"><circle cx="45" cy="5" r="4.5" fill="none" stroke="#e8f5f1" stroke-width="2"/><circle cx="45" cy="55" r="34" fill="none" stroke="#e2b86b" stroke-width="13" stroke-dasharray="9 8.8"/><circle cx="45" cy="55" r="30" fill="#e8f5f1"/><circle cx="45" cy="55" r="12" fill="#16423c"/><circle cx="45" cy="55" r="4" fill="#e2b86b"/></svg>`
       },
       {
         name: "Design & docs", cls: "des",
@@ -976,13 +974,13 @@ const intro = (() => {
   }
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = "#d8f0ff";
+    ctx.fillStyle = "#f4f4f4";
     const rad = Math.max(1, cell * .1);
     for (const b of bricks) {
       if (!b.alive) continue;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.s, b.s, rad) : ctx.rect(b.x, b.y, b.s, b.s); ctx.fill();
     }
-    ctx.fillStyle = "#7dd3fc";
+    ctx.fillStyle = "#e8e4da";
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 5) : ctx.rect(paddle.x, paddle.y, paddle.w, paddle.h); ctx.fill();
     ctx.fillStyle = "#fff";
     ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, 6.2832); ctx.fill();
