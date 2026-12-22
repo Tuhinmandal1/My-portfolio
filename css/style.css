@@ -162,15 +162,30 @@ body.ready .nav { transform: none; }
    ========================================================= */
 .hero {
   position: relative; height: 100svh; min-height: 600px; overflow: hidden;
-  background: radial-gradient(ellipse 70% 55% at 50% 35%, rgba(56, 189, 248, .12), transparent 68%), var(--bg);
+  background: var(--bg);
 }
-#portrait { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 40%, transparent 35%, #05070a 95%), linear-gradient(to top, #05070a 0, transparent 30%); }
+.hero-backlight {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(56, 189, 248, .50) 0%, rgba(56, 189, 248, .25) 23%, rgba(37, 99, 235, .13) 45%, transparent 72%),
+    radial-gradient(ellipse 46% 52% at 50% 46%, rgba(186, 230, 253, .26), transparent 64%);
+  filter: blur(16px);
+  animation: backlightPulse 5.5s ease-in-out infinite alternate;
+}
+@keyframes backlightPulse {
+  from { opacity: .84; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+#portrait { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; }
+.hero-vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, transparent 40%, #05070a 96%), linear-gradient(to top, #05070a 0, transparent 28%); }
 .hero-block { position: absolute; left: 50%; bottom: clamp(28px, 6.5vh, 68px); transform: translateX(-50%); z-index: 3; width: max-content; max-width: 94vw; }
 .hero-block .clip { overflow: hidden; padding-bottom: .06em; }
 .hero-title {
   display: block; font-weight: 900; font-size: min(13.2vw, 215px); line-height: .9; letter-spacing: -.055em;
-  background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  color: #f5fbff;
+  -webkit-text-stroke: clamp(3px, .34vw, 5px) #38bdf8;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, .55));
   padding: 0 .1em .05em .02em; margin-right: -.08em;
 }
 .hero-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 16px; opacity: 0; transform: translateY(12px); transition: opacity 1s .4s, transform 1s .4s; }

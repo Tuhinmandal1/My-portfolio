@@ -210,12 +210,9 @@ const intro = (() => {
 
     const fade = 1 - sp * .75;
     for (let k = 0; k < BUCKETS; k++) {
-      const v = 78 + (k / (BUCKETS - 1)) * 177;
-      // Glacial icy-blue highlight on mid-to-bright buckets
-      const rCol = (v * 0.80) | 0;
-      const gCol = (v * 0.94) | 0;
-      const bCol = Math.min(255, (v * 1.08) | 0);
-      ctx.fillStyle = `rgba(${rCol},${gCol},${bCol},${(.38 + k / BUCKETS * .62) * fade})`;
+      // Pure white particle portrait
+      const alpha = ((0.26 + (k / (BUCKETS - 1)) * 0.74) * fade).toFixed(3);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
       for (const p of buckets[k]) {
         if (Math.random() < .025) continue;
         ctx.fillRect(p.x, p.y, p.s, p.s);
