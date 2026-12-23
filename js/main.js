@@ -235,7 +235,7 @@ const intro = (() => {
 })();
 
 /* =========================================================
-   3B. GLOBAL ICY BLUE AMBIENT GLACIAL CANVAS
+   3B. GLOBAL OBSIDIAN CHROME & EDITORIAL AMBIENT CANVAS
    ========================================================= */
 (() => {
   const cv = $("#ambientCanvas");
@@ -258,7 +258,7 @@ const intro = (() => {
       vx: (Math.random() - 0.5) * 0.25,
       vy: -0.12 - Math.random() * 0.25,
       ph: Math.random() * 6.28,
-      ice: i % 2 === 0
+      warm: i % 2 === 0
     }));
   }
 
@@ -277,16 +277,16 @@ const intro = (() => {
 
     ctx.clearRect(0, 0, W, H);
 
-    // Subtle white studio aura following pointer gently
+    // Subtle champagne glow following pointer gently
     const gx = mx * W, gy = my * H;
     const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.min(W, H) * 0.42);
-    g.addColorStop(0, "rgba(255, 255, 255, 0.05)");
-    g.addColorStop(0.55, "rgba(255, 255, 255, 0.015)");
+    g.addColorStop(0, "rgba(214, 205, 185, 0.05)");
+    g.addColorStop(0.55, "rgba(217, 107, 67, 0.015)");
     g.addColorStop(1, "rgba(5, 5, 6, 0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
-    // Flowing monochrome wave ribbon tied to scroll
+    // Flowing champagne & teal contour ribbons tied to scroll
     ctx.lineWidth = 1;
     for (let r = 0; r < 2; r++) {
       ctx.beginPath();
@@ -296,11 +296,11 @@ const intro = (() => {
         if (x === 0) ctx.moveTo(x, wy);
         else ctx.lineTo(x, wy);
       }
-      ctx.strokeStyle = r === 0 ? "rgba(255, 255, 255, 0.05)" : "rgba(214, 205, 185, 0.035)";
+      ctx.strokeStyle = r === 0 ? "rgba(214, 205, 185, 0.055)" : "rgba(104, 184, 162, 0.04)";
       ctx.stroke();
     }
 
-    // Drifting white motes
+    // Drifting champagne & ivory motes
     for (const m of motes) {
       m.x += m.vx + Math.sin(t + m.ph) * 0.12;
       m.y += m.vy - dy * 0.25;
@@ -310,7 +310,9 @@ const intro = (() => {
       if (m.x > W + 12) m.x = -12;
 
       const alpha = 0.20 + 0.34 * (0.5 + 0.5 * Math.sin(t * 1.8 + m.ph));
-      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+      ctx.fillStyle = m.warm
+        ? `rgba(214, 205, 185, ${alpha.toFixed(3)})`
+        : `rgba(237, 237, 238, ${(alpha * 0.72).toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
       ctx.fill();
@@ -592,11 +594,11 @@ const intro = (() => {
     const S = [
       {
         name: "Websites", cls: "web",
-        bg: "#141418", ink: "#f5f5f5", pill: "rgba(255,255,255,.12)", on: "#ffffff", onfg: "#09090b", cord: "rgba(255,255,255,.72)",
+        bg: "#1b328a", ink: "#f6f2e9", pill: "rgba(9,16,52,.44)", on: "#f6f2e9", onfg: "#132263", cord: "rgba(246,242,233,.72)",
         hl: "Customers can't find you online?", cta: "Get a website", sel: "Business website (₹4,999)",
         sub: "Fast, intentional websites built to load instantly on mobile and turn visitors into direct inquiries.",
         chips: [{ label: "Landing page", price: "₹2,999", sel: "Landing page (₹2,999)" }, { label: "Business site", price: "₹4,999", sel: "Business website (₹4,999)" }, { label: "Maintenance", price: "₹999/mo", sel: "Website maintenance (₹999/month)" }],
-        bob: `<svg width="86" height="78" viewBox="0 0 92 84" aria-hidden="true">${ring("#ffffff")}<rect x="4" y="12" width="84" height="68" rx="8" fill="#ffffff"/><path d="M4 20a8 8 0 0 1 8-8h68a8 8 0 0 1 8 8v9H4z" fill="#d4d4d8"/><circle cx="15" cy="20.5" r="2.6" fill="#141418"/><circle cx="24" cy="20.5" r="2.6" fill="#141418"/><circle cx="33" cy="20.5" r="2.6" fill="#141418"/><rect x="14" y="38" width="42" height="7" rx="3.5" fill="#141418"/><rect x="14" y="51" width="64" height="4.5" rx="2.2" fill="#141418" opacity=".42"/></svg>`
+        bob: `<svg width="86" height="78" viewBox="0 0 92 84" aria-hidden="true">${ring("#f6f2e9")}<rect x="4" y="12" width="84" height="68" rx="8" fill="#f6f2e9"/><path d="M4 20a8 8 0 0 1 8-8h68a8 8 0 0 1 8 8v9H4z" fill="#d9d2c4"/><circle cx="15" cy="20.5" r="2.6" fill="#1b328a"/><circle cx="24" cy="20.5" r="2.6" fill="#1b328a"/><circle cx="33" cy="20.5" r="2.6" fill="#1b328a"/><rect x="14" y="38" width="42" height="7" rx="3.5" fill="#1b328a"/><rect x="14" y="51" width="64" height="4.5" rx="2.2" fill="#1b328a" opacity=".42"/><rect x="14" y="61" width="48" height="4.5" rx="2.2" fill="#1b328a" opacity=".42"/></svg>`
       },
       {
         name: "Small apps", cls: "app",
@@ -980,7 +982,7 @@ const intro = (() => {
       if (!b.alive) continue;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.s, b.s, rad) : ctx.rect(b.x, b.y, b.s, b.s); ctx.fill();
     }
-    ctx.fillStyle = "#e8e4da";
+    ctx.fillStyle = "#d6cdb9";
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 5) : ctx.rect(paddle.x, paddle.y, paddle.w, paddle.h); ctx.fill();
     ctx.fillStyle = "#fff";
     ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, 6.2832); ctx.fill();

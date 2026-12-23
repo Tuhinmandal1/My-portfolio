@@ -138,11 +138,11 @@
 
         const depthAlpha = 0.065 + Math.sin(ratio * Math.PI) * 0.13;
         if (isWarm) {
-          ctx.strokeStyle = `rgba(214, 205, 185, ${depthAlpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(217, 107, 67, ${depthAlpha.toFixed(3)})`;
         } else if (isIce) {
-          ctx.strokeStyle = `rgba(255, 255, 255, ${(depthAlpha * 0.9).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(104, 184, 162, ${(depthAlpha * 0.9).toFixed(3)})`;
         } else {
-          ctx.strokeStyle = `rgba(210, 210, 218, ${(depthAlpha * 0.72).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(214, 205, 185, ${(depthAlpha * 0.72).toFixed(3)})`;
         }
         ctx.lineWidth = isIce ? 1.2 : 0.9;
         ctx.stroke();
@@ -192,8 +192,8 @@
           if (d2 < linkDist2) {
             const alpha = (1 - Math.sqrt(d2) / linkDist) * 0.21;
             ctx.strokeStyle = (a.ice || b.ice)
-              ? `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`
-              : `rgba(214, 205, 185, ${(alpha * 0.82).toFixed(3)})`;
+              ? `rgba(104, 184, 162, ${(alpha * 0.9).toFixed(3)})`
+              : `rgba(214, 205, 185, ${(alpha * 0.85).toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -207,7 +207,7 @@
           const d2 = dx * dx + dy * dy;
           if (d2 < 175 * 175) {
             const alpha = (1 - Math.sqrt(d2) / 175) * 0.32;
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(217, 107, 67, ${(alpha * 0.88).toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -219,7 +219,7 @@
       for (const n of nodes) {
         const twinkle = 0.45 + 0.48 * Math.sin(t * 1.7 + n.phase);
         let fill = `rgba(237, 237, 238, ${(twinkle * 0.82).toFixed(3)})`;
-        if (n.ice) fill = `rgba(255, 255, 255, ${(twinkle * 0.92).toFixed(3)})`;
+        if (n.ice) fill = `rgba(104, 184, 162, ${(twinkle * 0.92).toFixed(3)})`;
         else if (n.warm) fill = `rgba(214, 205, 185, ${twinkle.toFixed(3)})`;
 
         ctx.fillStyle = fill;
@@ -237,7 +237,7 @@
         }
 
         if (n.ice && twinkle > 0.78) {
-          ctx.strokeStyle = `rgba(255, 255, 255, ${((twinkle - 0.78) * 1.1).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(217, 107, 67, ${((twinkle - 0.78) * 1.1).toFixed(3)})`;
           ctx.lineWidth = 0.85;
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r * 3.5, 0, Math.PI * 2);
@@ -257,7 +257,7 @@
           continue;
         }
 
-        ctx.strokeStyle = `rgba(255, 255, 255, ${p.alpha.toFixed(3)})`;
+        ctx.strokeStyle = `rgba(214, 205, 185, ${p.alpha.toFixed(3)})`;
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
