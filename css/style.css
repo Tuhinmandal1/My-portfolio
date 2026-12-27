@@ -714,7 +714,7 @@ body.ready .scroll-hint { opacity: .85; }
   justify-content: space-between;
 }
 .ab-chart-hd { display: flex; justify-content: space-between; font: 700 8.5px/1 var(--f-ai); color: #dcc6a0; }
-.ab-bars { display: flex; align-items: flex-end; gap: 5px; height: 92px; padding-top: 10px; }
+.ab-bars { display: flex; align-items: flex-end; gap: 5px; flex: 1; min-height: 120px; padding-top: 16px; }
 .ab-bars u {
   flex: 1;
   height: var(--h);
