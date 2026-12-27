@@ -1236,3 +1236,62 @@ const intro = (() => {
     }
   });
 })();
+
+/* =========================================================
+   12. AURA SUITE INTERACTIVE PHONE MOCKUPS
+   ========================================================= */
+(() => {
+  // Smooth 3D pointer tilt on Aura phone mockups
+  if (!window.matchMedia("(pointer: coarse)").matches) {
+    $$("[data-aura-phone]").forEach(phone => {
+      const stage = phone.closest(".phone-stage") || phone;
+      stage.addEventListener("pointermove", e => {
+        const r = stage.getBoundingClientRect();
+        const px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+        const py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+        phone.style.animation = "none";
+        phone.style.transform = `rotateY(${(px * 11).toFixed(2)}deg) rotateX(${(-py * 9).toFixed(2)}deg) translateY(-6px)`;
+      });
+      stage.addEventListener("pointerleave", () => {
+        phone.style.transform = "";
+        phone.style.animation = "";
+      });
+    });
+  }
+
+  // Aura Widgets theme swatch switcher + daily counter tap
+  const widgetUI = $(".aura-widgets-ui");
+  if (widgetUI) {
+    $$(".aw-swatch", widgetUI).forEach(btn => {
+      btn.addEventListener("click", () => {
+        widgetUI.dataset.widgetTheme = btn.dataset.wt;
+        $$(".aw-swatch", widgetUI).forEach(b => b.classList.toggle("is-on", b === btn));
+      });
+    });
+  }
+  const counterBtn = $("#awCounterBtn");
+  const countVal = $("#awCountVal");
+  const countBar = $("#awCountBar");
+  if (counterBtn && countVal && countBar) {
+    let count = 6;
+    counterBtn.addEventListener("click", () => {
+      count = count >= 8 ? 1 : count + 1;
+      countVal.textContent = count;
+      countBar.style.width = `${Math.round((count / 8) * 100)}%`;
+    });
+  }
+
+  // Aura Notify inbox filter tabs
+  const notifyUI = $(".aura-notify-ui");
+  if (notifyUI) {
+    const tabs = $$(".an-tab", notifyUI);
+    const rows = $$(".an-row", notifyUI);
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const cat = tab.dataset.nf;
+        tabs.forEach(t => t.classList.toggle("is-on", t === tab));
+        rows.forEach(r => r.classList.toggle("is-hidden", cat !== "all" && r.dataset.ncat !== cat));
+      });
+    });
+  }
+})();
